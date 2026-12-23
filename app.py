@@ -242,6 +242,24 @@ def admin_panel():
 
 
 # --- Public API ---
+@app.route("/api/health")
+def health():
+    try:
+        db = get_db()
+        db.execute("SELECT 1").fetchone()
+        menu_count = db.execute("SELECT COUNT(*) FROM menu_items").fetchone()[0]
+        return jsonify({"ok": True, "db": DB_PATH, "menu_count": menu_count})
+    except Exception as e:
+        import traceback
+        return jsonify({"ok": False, "error": str(e), "trace": traceback.format_exc(), "db": DB_PATH}), 500
+
+
+@app.errorhandler(500)
+def on_500(e):
+    import traceback
+    return jsonify({"error": "internal_error", "detail": str(e), "trace": traceback.format_exc()}), 500
+
+
 @app.route("/api/settings")
 def api_settings():
     s = get_settings()
