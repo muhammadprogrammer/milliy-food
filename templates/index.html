@@ -74,6 +74,15 @@
     .mini-feature:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 16px 36px rgba(37,99,235,.18); border-color: rgba(96,165,250,.4) !important; background: #16305f !important; }
     .mini-feature .mini-icon { transition: transform .3s ease, background .3s ease; }
     .mini-feature:hover .mini-icon { transform: scale(1.15) rotate(-8deg); background: rgba(59,130,246,.25) !important; }
+    @media (max-width: 640px) {
+      .hero-title { font-size: 2rem !important; line-height: 1.1 !important; letter-spacing: -0.02em; }
+      .hero-sub { font-size: 0.96rem !important; line-height: 1.7 !important; }
+      .section-title, #menu h2, #about h2, #contact h2 { font-size: 1.85rem !important; line-height: 1.2 !important; }
+      .mobile-cta { width: 100%; justify-content: center; }
+      .menu-card-img { aspect-ratio: 4/3; }
+      .cart-fab-mobile { bottom: 16px; right: 16px; }
+      #about .grid-cols-2 { grid-template-columns: 1fr !important; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .floaty,.fade-up,.fade-up-d1,.fade-up-d2,.fade-up-d3,.reveal,.feature-card,.feature-icon,.feature-shine,.mini-feature,.mini-icon { animation:none !important; transition:none !important; opacity:1 !important; transform:none !important; }
     }
@@ -164,29 +173,29 @@
             <span>Hozir buyurtma qabul qilamiz: <span class="text-white font-semibold">10:00 – 23:00</span></span>
           </div>
 
-          <h1 class="text-4xl sm:text-5xl lg:text-[68px] leading-[1.05] font-black tracking-tight mb-6">
+          <h1 class="hero-title text-[2rem] sm:text-5xl lg:text-[68px] leading-[1.1] font-black tracking-tight mb-5 md:mb-6">
             <span class="text-white block">Farg'onaning eng</span>
             <span class="text-[#FFC400] block">mazali taomlari</span>
           </h1>
 
-          <p class="text-gray-400 text-lg leading-relaxed max-w-[620px] mb-8">
-            Pizza, burger, milliy taomlar va ichimliklar — hammasi bir joyda. Onlayn buyurtma bering, biz tez yetkazamiz yoki olib ketishingizga tayyorlab qo‘yamiz.
+          <p class="hero-sub text-gray-400 text-[15px] sm:text-lg leading-relaxed max-w-[620px] mb-7 md:mb-8">
+            Pizza, burger, milliy taomlar va ichimliklar — hammasi bir joyda. Buyurtma bering, tez yetkazamiz.
           </p>
 
-          <div class="flex flex-wrap items-center gap-4 mb-10">
-            <a href="#menu" class="inline-flex items-center gap-2 bg-[#FFC400] hover:bg-[#ffcd2e] text-[#111827] px-7 py-4 rounded-2xl font-bold text-base transition yellow-glow">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 mb-8 md:mb-10">
+            <a href="#menu" class="mobile-cta inline-flex items-center justify-center gap-2 bg-[#FFC400] hover:bg-[#ffcd2e] text-[#111827] px-7 py-4 rounded-2xl font-bold text-base transition yellow-glow">
               Menyuni ko‘rish
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
             </a>
-            <a href="/contact" class="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white px-7 py-4 rounded-2xl font-semibold text-base transition">
+            <a href="/contact" class="mobile-cta inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white px-7 py-4 rounded-2xl font-semibold text-base transition">
               Biz bilan bog‘lanish
             </a>
           </div>
 
-          <div class="flex flex-wrap gap-x-8 gap-y-3 text-gray-300">
-            <div class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-[#FFC400]/10 flex items-center justify-center text-[#FFC400]">🚚</span><span class="font-medium">Tez yetkazib berish</span></div>
-            <div class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-[#FFC400]/10 flex items-center justify-center text-[#FFC400]">🥗</span><span class="font-medium">Yangi mahsulotlar</span></div>
-            <div class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-[#FFC400]/10 flex items-center justify-center text-[#FFC400]">💳</span><span class="font-medium">Naqd / Karta</span></div>
+          <div class="grid grid-cols-1 sm:flex sm:flex-wrap gap-3 sm:gap-x-8 sm:gap-y-3 text-gray-300">
+            <div class="flex items-center gap-3 bg-white/[0.03] sm:bg-transparent border border-white/5 sm:border-0 rounded-xl px-3 py-2 sm:p-0"><span class="w-9 h-9 rounded-xl bg-[#FFC400]/10 flex items-center justify-center text-[#FFC400]">🚚</span><span class="font-medium text-sm sm:text-base">Tez yetkazib berish</span></div>
+            <div class="flex items-center gap-3 bg-white/[0.03] sm:bg-transparent border border-white/5 sm:border-0 rounded-xl px-3 py-2 sm:p-0"><span class="w-9 h-9 rounded-xl bg-[#FFC400]/10 flex items-center justify-center text-[#FFC400]">🥗</span><span class="font-medium text-sm sm:text-base">Yangi mahsulotlar</span></div>
+            <div class="flex items-center gap-3 bg-white/[0.03] sm:bg-transparent border border-white/5 sm:border-0 rounded-xl px-3 py-2 sm:p-0"><span class="w-9 h-9 rounded-xl bg-[#FFC400]/10 flex items-center justify-center text-[#FFC400]">💳</span><span class="font-medium text-sm sm:text-base">Naqd / Karta</span></div>
           </div>
         </div>
 
@@ -299,7 +308,7 @@
         <h2 class="text-3xl md:text-5xl font-black text-white mb-5 leading-tight">Mazali taom, tez xizmat</h2>
         <p class="text-gray-400 leading-relaxed mb-5">Milliy Food — Farg'onadagi zamonaviy taom yetkazib berish xizmati. Biz pizza, burger, milliy taomlar va ichimliklarni sifatli mahsulotlardan tayyorlaymiz.</p>
         <p class="text-gray-400 leading-relaxed mb-8">Buyurtmangizni tez qabul qilamiz, ehtiyotkorlik bilan tayyorlaymiz va issig‘icha yetkazib beramiz.</p>
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="mini-feature group rounded-2xl p-5 border border-white/10 bg-[#141c2b]">
             <div class="mini-icon w-12 h-12 rounded-xl bg-[#FFC400]/10 flex items-center justify-center text-2xl mb-3">🍕</div>
             <div class="font-bold text-white group-hover:text-blue-100 transition-colors">Sifatli mahsulot</div>
