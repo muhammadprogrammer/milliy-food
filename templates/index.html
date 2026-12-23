@@ -58,8 +58,24 @@
       background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
       background-size: 42px 42px;
     }
+    /* Feature cards hover animation */
+    .feature-card { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease, background .35s ease; }
+    .feature-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 24px 60px rgba(37,99,235,.22), 0 0 0 1px rgba(96,165,250,.25); }
+    .feature-card .feature-icon { transition: transform .35s cubic-bezier(.22,1,.36,1), background .35s ease, box-shadow .35s ease; }
+    .feature-card:hover .feature-icon { transform: translateY(-4px) scale(1.12) rotate(-6deg); box-shadow: 0 10px 24px rgba(255,196,0,.25); }
+    .feature-card .feature-shine {
+      position:absolute; inset:-40%; background: radial-gradient(circle at 30% 30%, rgba(96,165,250,.18), transparent 45%);
+      opacity:0; transform: translateX(-20%) translateY(10%); transition: opacity .4s ease, transform .6s ease; pointer-events:none;
+    }
+    .feature-card:hover .feature-shine { opacity:1; transform: translateX(0) translateY(0); }
+    .feature-card .feature-line { transition: width .5s cubic-bezier(.22,1,.36,1), background .35s ease; width: 3rem; height: 0.25rem; border-radius: 999px; background: #FFC400; margin-top: 1.25rem; }
+    .feature-card:hover .feature-line { width: 100%; background: #60a5fa; }
+    .mini-feature { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease, background .3s ease; }
+    .mini-feature:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 16px 36px rgba(37,99,235,.18); border-color: rgba(96,165,250,.4) !important; background: #16305f !important; }
+    .mini-feature .mini-icon { transition: transform .3s ease, background .3s ease; }
+    .mini-feature:hover .mini-icon { transform: scale(1.15) rotate(-8deg); background: rgba(59,130,246,.25) !important; }
     @media (prefers-reduced-motion: reduce) {
-      .floaty,.fade-up,.fade-up-d1,.fade-up-d2,.fade-up-d3,.reveal { animation:none !important; transition:none !important; opacity:1 !important; transform:none !important; }
+      .floaty,.fade-up,.fade-up-d1,.fade-up-d2,.fade-up-d3,.reveal,.feature-card,.feature-icon,.feature-shine,.mini-feature,.mini-icon { animation:none !important; transition:none !important; opacity:1 !important; transform:none !important; }
     }
   </style>
 </head>
@@ -284,15 +300,15 @@
         <p class="text-gray-400 leading-relaxed mb-5">Milliy Food — Farg'onadagi zamonaviy taom yetkazib berish xizmati. Biz pizza, burger, milliy taomlar va ichimliklarni sifatli mahsulotlardan tayyorlaymiz.</p>
         <p class="text-gray-400 leading-relaxed mb-8">Buyurtmangizni tez qabul qilamiz, ehtiyotkorlik bilan tayyorlaymiz va issig‘icha yetkazib beramiz.</p>
         <div class="grid grid-cols-2 gap-4">
-          <div class="group rounded-2xl p-5 border border-white/10 bg-[#141c2b] transition-all duration-300 hover:-translate-y-2 hover:bg-[#16305f] hover:border-blue-400/40 hover:shadow-[0_20px_50px_rgba(37,99,235,0.25)]">
-            <div class="w-12 h-12 rounded-xl bg-[#FFC400]/10 group-hover:bg-blue-500/25 flex items-center justify-center text-2xl mb-3 transition-all duration-300 group-hover:scale-110">🍕</div>
+          <div class="mini-feature group rounded-2xl p-5 border border-white/10 bg-[#141c2b]">
+            <div class="mini-icon w-12 h-12 rounded-xl bg-[#FFC400]/10 flex items-center justify-center text-2xl mb-3">🍕</div>
             <div class="font-bold text-white group-hover:text-blue-100 transition-colors">Sifatli mahsulot</div>
             <div class="text-sm text-gray-400 mt-1 group-hover:text-blue-100/80 transition-colors">Har kuni yangi</div>
           </div>
-          <div class="group rounded-2xl p-5 border border-white/10 bg-[#141c2b] transition-all duration-300 hover:-translate-y-2 hover:bg-[#16305f] hover:border-blue-400/40 hover:shadow-[0_20px_50px_rgba(37,99,235,0.25)]">
-            <div class="w-12 h-12 rounded-xl bg-[#FFC400]/10 group-hover:bg-blue-500/25 flex items-center justify-center text-2xl mb-3 transition-all duration-300 group-hover:scale-110">🚀</div>
-            <div class="font-bold text-white group-hover:text-blue-100 transition-colors">Tez xizmat</div>
-            <div class="text-sm text-gray-400 mt-1 group-hover:text-blue-100/80 transition-colors">Qulay buyurtma</div>
+          <div class="mini-feature group rounded-2xl p-5 border border-white/10 bg-[#141c2b]">
+            <div class="mini-icon w-12 h-12 rounded-xl bg-[#FFC400]/10 flex items-center justify-center text-2xl mb-3">🚚</div>
+            <div class="font-bold text-white group-hover:text-blue-100 transition-colors">Tez yetkazib berish</div>
+            <div class="text-sm text-gray-400 mt-1 group-hover:text-blue-100/80 transition-colors">Issiq va vaqtida</div>
           </div>
         </div>
       </div>
@@ -307,33 +323,37 @@
       <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Sifat, tezlik va qulaylik — Milliy Foodning asosiy ustunliklari. Har bir detal siz uchun o‘ylangan.</p>
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div class="why-card reveal group relative overflow-hidden rounded-[28px] p-7 border border-white/10 bg-[#141c2b] transition-all duration-300 hover:-translate-y-2 hover:bg-[#16305f] hover:border-blue-400/40 hover:shadow-[0_20px50px_rgba(37,99,235,0.25)]">
+      <div class="feature-card reveal group relative overflow-hidden rounded-[28px] p-7 border border-white/10 bg-[#141c2b] hover:bg-[#16305f] hover:border-blue-400/40">
+        <div class="feature-shine"></div>
         <div class="absolute -top-10 -right-10 w-28 h-28 bg-blue-500/0 group-hover:bg-blue-500/20 rounded-full blur-2xl transition-all duration-300"></div>
-        <div class="w-16 h-16 bg-[#FFC400]/10 group-hover:bg-blue-500/25 rounded-2xl flex items-center justify-center text-3xl mb-6 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">🥗</div>
+        <div class="feature-icon w-16 h-16 bg-[#FFC400]/10 group-hover:bg-blue-500/25 rounded-2xl flex items-center justify-center text-3xl mb-6">🥗</div>
         <h3 class="font-bold text-xl mb-3 text-white group-hover:text-blue-100 transition-colors">Yangi ingredientlar</h3>
         <p class="text-gray-400 text-sm leading-relaxed group-hover:text-blue-100/80 transition-colors">Har bir taom sifatli va yangi mahsulotlardan tayyorlanadi. Ta'm har doim yangidek.</p>
-        <div class="mt-5 h-1 w-12 bg-[#FFC400] group-hover:w-full group-hover:bg-blue-400 rounded-full transition-all duration-500"></div>
+        <div class="feature-line"></div>
       </div>
-      <div class="why-card reveal group relative overflow-hidden rounded-[28px] p-7 border border-white/10 bg-[#141c2b] transition-all duration-300 hover:-translate-y-2 hover:bg-[#16305f] hover:border-blue-400/40 hover:shadow-[0_20px_50px_rgba(37,99,235,0.25)]" style="transition-delay:.05s">
+      <div class="feature-card reveal group relative overflow-hidden rounded-[28px] p-7 border border-white/10 bg-[#141c2b] hover:bg-[#16305f] hover:border-blue-400/40" style="transition-delay:.05s">
+        <div class="feature-shine"></div>
         <div class="absolute -top-10 -right-10 w-28 h-28 bg-blue-500/0 group-hover:bg-blue-500/20 rounded-full blur-2xl transition-all duration-300"></div>
-        <div class="w-16 h-16 bg-[#FFC400]/10 group-hover:bg-blue-500/25 rounded-2xl flex items-center justify-center text-3xl mb-6 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">🚚</div>
+        <div class="feature-icon w-16 h-16 bg-[#FFC400]/10 group-hover:bg-blue-500/25 rounded-2xl flex items-center justify-center text-3xl mb-6">🚚</div>
         <h3 class="font-bold text-xl mb-3 text-white group-hover:text-blue-100 transition-colors">Tez yetkazib berish</h3>
         <p class="text-gray-400 text-sm leading-relaxed group-hover:text-blue-100/80 transition-colors">Buyurtmangizni imkon qadar tez va issig‘icha yetkazamiz. Vaqtingiz tejalsin.</p>
-        <div class="mt-5 h-1 w-12 bg-[#FFC400] group-hover:w-full group-hover:bg-blue-400 rounded-full transition-all duration-500"></div>
+        <div class="feature-line"></div>
       </div>
-      <div class="why-card reveal group relative overflow-hidden rounded-[28px] p-7 border border-white/10 bg-[#141c2b] transition-all duration-300 hover:-translate-y-2 hover:bg-[#16305f] hover:border-blue-400/40 hover:shadow-[0_20px_50px_rgba(37,99,235,0.25)]" style="transition-delay:.1s">
+      <div class="feature-card reveal group relative overflow-hidden rounded-[28px] p-7 border border-white/10 bg-[#141c2b] hover:bg-[#16305f] hover:border-blue-400/40" style="transition-delay:.1s">
+        <div class="feature-shine"></div>
         <div class="absolute -top-10 -right-10 w-28 h-28 bg-blue-500/0 group-hover:bg-blue-500/20 rounded-full blur-2xl transition-all duration-300"></div>
-        <div class="w-16 h-16 bg-[#FFC400]/10 group-hover:bg-blue-500/25 rounded-2xl flex items-center justify-center text-3xl mb-6 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">📱</div>
+        <div class="feature-icon w-16 h-16 bg-[#FFC400]/10 group-hover:bg-blue-500/25 rounded-2xl flex items-center justify-center text-3xl mb-6">📱</div>
         <h3 class="font-bold text-xl mb-3 text-white group-hover:text-blue-100 transition-colors">Oson buyurtma</h3>
         <p class="text-gray-400 text-sm leading-relaxed group-hover:text-blue-100/80 transition-colors">Bir necha bosishda buyurtma bering — sayt orqali qulay, tez va tushunarli.</p>
-        <div class="mt-5 h-1 w-12 bg-[#FFC400] group-hover:w-full group-hover:bg-blue-400 rounded-full transition-all duration-500"></div>
+        <div class="feature-line"></div>
       </div>
-      <div class="why-card reveal group relative overflow-hidden rounded-[28px] p-7 border border-white/10 bg-[#141c2b] transition-all duration-300 hover:-translate-y-2 hover:bg-[#16305f] hover:border-blue-400/40 hover:shadow-[0_20px_50px_rgba(37,99,235,0.25)]" style="transition-delay:.15s">
+      <div class="feature-card reveal group relative overflow-hidden rounded-[28px] p-7 border border-white/10 bg-[#141c2b] hover:bg-[#16305f] hover:border-blue-400/40" style="transition-delay:.15s">
+        <div class="feature-shine"></div>
         <div class="absolute -top-10 -right-10 w-28 h-28 bg-blue-500/0 group-hover:bg-blue-500/20 rounded-full blur-2xl transition-all duration-300"></div>
-        <div class="w-16 h-16 bg-[#FFC400]/10 group-hover:bg-blue-500/25 rounded-2xl flex items-center justify-center text-3xl mb-6 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">💛</div>
+        <div class="feature-icon w-16 h-16 bg-[#FFC400]/10 group-hover:bg-blue-500/25 rounded-2xl flex items-center justify-center text-3xl mb-6">💛</div>
         <h3 class="font-bold text-xl mb-3 text-white group-hover:text-blue-100 transition-colors">Mijozlar ishonchi</h3>
         <p class="text-gray-400 text-sm leading-relaxed group-hover:text-blue-100/80 transition-colors">Har bir mijozga e’tibor va sifatli xizmat ko‘rsatamiz. Ishonchingiz — biz uchun muhim.</p>
-        <div class="mt-5 h-1 w-12 bg-[#FFC400] group-hover:w-full group-hover:bg-blue-400 rounded-full transition-all duration-500"></div>
+        <div class="feature-line"></div>
       </div>
     </div>
   </section>
