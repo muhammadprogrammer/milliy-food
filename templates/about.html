@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Biz haqimizda — Milliy Food</title>
+  <meta name="description" content="Milliy Food — Tashloqdagi oilaviy restoran. Mazali pizza va milliy taomlar." />
+  <link rel="icon" href="/static/img/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Plus Jakarta Sans','system-ui','sans-serif']},colors:{brand:{50:'#eff6ff',100:'#dbeafe',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'}}}}}</script>
+  <style>
+    html{scroll-behavior:smooth} body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
+    @keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+    .floaty{animation:floaty 4s ease-in-out infinite}
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.show{opacity:1;transform:translateY(0)}
+    .hero-bg{background:radial-gradient(900px 420px at 10% 0%, #93c5fd 0%, transparent 60%),radial-gradient(600px 300px at 90% 20%, #818cf8 0%, transparent 55%),linear-gradient(135deg,#172554 0%,#1d4ed8 40%,#2563eb 100%)}
+    @media (prefers-reduced-motion: reduce){.reveal,.floaty{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
+  </style>
+</head>
+<body class="bg-[#0b1220] text-[#f5f7fb] min-h-screen">
+  <header class="sticky top-0 z-40 bg-[#0b1220]/85 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-3">
+        <img src="/static/img/logo.svg" alt="Milliy Food" class="w-11 h-11 rounded-2xl">
+        <div>
+          <div class="font-extrabold text-xl leading-tight">Milliy <span class="text-[#FFC400]">Food</span></div>
+          <div class="text-xs text-gray-400">Tashloq</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-1 text-sm font-semibold text-gray-400 bg-[#0f1726] border border-stone-100 rounded-2xl p-1">
+        <a href="/" class="px-4 py-2 rounded-xl hover:bg-white hover:text-[#FFC400] hover:shadow-sm transition">Bosh sahifa</a>
+        <a href="/#menu" class="px-4 py-2 rounded-xl hover:bg-white hover:text-[#FFC400] hover:shadow-sm transition">Menyu</a>
+        <a href="/about" class="px-4 py-2 rounded-xl bg-white text-[#FFC400] shadow-sm">Biz haqimizda</a>
+        <a href="/contact" class="px-4 py-2 rounded-xl hover:bg-white hover:text-[#FFC400] hover:shadow-sm transition">Aloqa</a>
+      </nav>
+      <a href="/#menu" class="bg-[#FFC400] hover:bg-[#ffcd2e] text-[#111827] px-4 py-2.5 rounded-xl font-bold text-sm">Buyurtma berish</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="bg-[#121a2a] border-b border-white/5 text-white overflow-hidden relative">
+      <div class="absolute -top-20 -right-20 w-72 h-72 bg-[#FFC400]/10 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 left-10 w-52 h-52 bg-red-300/20 rounded-full blur-3xl"></div>
+      <div class="max-w-6xl mx-auto px-4 py-16 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="text-gray-300 font-semibold mb-2">Biz haqimizda</p>
+          <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Milliy Food — ta'm va sifat uyg'unligi</h1>
+          <p class="text-gray-300 text-lg leading-relaxed">Biz Tashloqda oilaviy restoran sifatida mazali pizza, burger va milliy taomlarni tayyorlaymiz. Har bir buyurtmaga mehr bilan yondashamiz.</p>
+        </div>
+        <div class="flex justify-center">
+          <img src="/static/img/logo.svg" alt="Milliy Food maskot" class="w-72 h-72 md:w-96 md:h-96 object-contain drop-shadow-2xl floaty">
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 items-center reveal">
+      <div>
+        <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1000&q=80&auto=format&fit=crop" alt="Restoran" class="rounded-3xl shadow-lg w-full object-cover aspect-[4/3]">
+      </div>
+      <div>
+        <h2 class="text-3xl font-extrabold mb-4">Bizning hikoyamiz</h2>
+        <p class="text-gray-400 leading-relaxed mb-4">Milliy Food — Tashloq aholisiga mazali va sifatli taomlarni qulay narxlarda taqdim etish maqsadida yo'lga qo'yilgan. Biz klassik pitssalardan tortib, sevimli milliy taomlargacha keng menyu taklif qilamiz.</p>
+        <p class="text-gray-400 leading-relaxed mb-6">Biz uchun eng muhimi — mijoz ishonchi. Shuning uchun har bir taom yangi mahsulotlardan tayyorlanadi, buyurtmalar esa tez va ehtiyotkorlik bilan yetkaziladi.</p>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-[#141c2b] border border-white/10 rounded-2xl p-4">
+            <div class="font-extrabold text-2xl text-[#FFC400]">20+</div>
+            <div class="text-sm text-gray-400">Taom turlari</div>
+          </div>
+          <div class="bg-[#141c2b] border border-white/10 rounded-2xl p-4">
+            <div class="font-extrabold text-2xl text-[#FFC400]">Har kuni</div>
+            <div class="text-sm text-gray-400">Xizmatdamiz</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white border-y border-white/10 reveal">
+      <div class="max-w-6xl mx-auto px-4 py-16">
+        <h2 class="text-3xl font-extrabold text-center mb-10">Qadriyatlarimiz</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-[#F6F9FF] rounded-2xl p-6 border border-white/10 hover:shadow-xl hover:-translate-y-1 transition duration-200">
+            <div class="w-14 h-14 bg-gradient-to-br from-green-400 to-emerald-500 rounded-2xl flex items-center justify-center text-2xl mb-4 shadow-lg shadow-green-100">🌿</div>
+            <h3 class="font-bold text-lg mb-2">Sifat</h3>
+            <p class="text-gray-400 text-sm">Faqat yangi va sifatli mahsulotlardan foydalanamiz.</p>
+          </div>
+          <div class="bg-[#F6F9FF] rounded-2xl p-6 border border-white/10 hover:shadow-xl hover:-translate-y-1 transition duration-200">
+            <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center text-2xl mb-4 shadow-lg shadow-blue-100">🤝</div>
+            <h3 class="font-bold text-lg mb-2">Ishonch</h3>
+            <p class="text-gray-400 text-sm">Mijozlarimizga va'da qilganimizni bajarishga harakat qilamiz.</p>
+          </div>
+          <div class="bg-[#F6F9FF] rounded-2xl p-6 border border-white/10 hover:shadow-xl hover:-translate-y-1 transition duration-200">
+            <div class="w-14 h-14 bg-gradient-to-br from-sky-500 to-blue-600 rounded-2xl flex items-center justify-center text-2xl mb-4 shadow-lg shadow-amber-100">⚡</div>
+            <h3 class="font-bold text-lg mb-2">Tezlik</h3>
+            <p class="text-gray-400 text-sm">Buyurtmalarni imkon qadar tez tayyorlaymiz va yetkazamiz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 py-16 text-center reveal">
+      <h2 class="text-3xl font-extrabold mb-3">Ta'mni his qiling!</h2>
+      <p class="text-gray-400 mb-6">Milliy Food menyusidan o'zingizga yoqqan taomni tanlang.</p>
+      <a href="/#menu" class="inline-block bg-[#FFC400] hover:bg-[#ffcd2e] text-[#111827] px-8 py-3.5 rounded-xl font-bold transition">Menyuga o'tish</a>
+    </section>
+  </main>
+
+  <footer class="bg-stone-950 text-gray-300 py-8">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="/static/img/logo.svg" alt="Milliy Food" class="w-10 h-10 rounded-xl bg-white p-0.5">
+        <span class="font-bold text-white">Milliy Food</span>
+      </div>
+      <div class="text-sm text-gray-500">© <span id="year"></span> Milliy Food. Tashloq.</div>
+      <div class="flex gap-4 text-sm">
+        <a href="/" class="hover:text-white">Bosh sahifa</a>
+        <a href="/contact" class="hover:text-white">Aloqa</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const obs=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target);}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  </script>
+</body>
+</html>

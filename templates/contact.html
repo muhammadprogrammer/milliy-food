@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aloqa — Milliy Food</title>
+  <meta name="description" content="Milliy Food bilan bog'laning. Tashloq, telefon, ish vaqti va buyurtma ma'lumotlari." />
+  <link rel="icon" href="/static/img/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Plus Jakarta Sans','system-ui','sans-serif']},colors:{brand:{50:'#eff6ff',100:'#dbeafe',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'}}}}}</script>
+  <style>
+    html{scroll-behavior:smooth} body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
+    @keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+    .floaty{animation:floaty 4s ease-in-out infinite}
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.show{opacity:1;transform:translateY(0)}
+    .hero-bg{background:radial-gradient(900px 420px at 10% 0%, #93c5fd 0%, transparent 60%),radial-gradient(600px 300px at 90% 20%, #818cf8 0%, transparent 55%),linear-gradient(135deg,#172554 0%,#1d4ed8 40%,#2563eb 100%)}
+    @media (prefers-reduced-motion: reduce){.reveal,.floaty{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
+  </style>
+</head>
+<body class="bg-[#0b1220] text-[#f5f7fb] min-h-screen">
+  <header class="sticky top-0 z-40 bg-[#0b1220]/85 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-3">
+        <img src="/static/img/logo.svg" alt="Milliy Food" class="w-11 h-11 rounded-2xl">
+        <div>
+          <div class="font-extrabold text-xl leading-tight">Milliy <span class="text-[#FFC400]">Food</span></div>
+          <div class="text-xs text-gray-400">Tashloq</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-1 text-sm font-semibold text-gray-400 bg-[#0f1726] border border-stone-100 rounded-2xl p-1">
+        <a href="/" class="px-4 py-2 rounded-xl hover:bg-white hover:text-[#FFC400] hover:shadow-sm transition">Bosh sahifa</a>
+        <a href="/#menu" class="px-4 py-2 rounded-xl hover:bg-white hover:text-[#FFC400] hover:shadow-sm transition">Menyu</a>
+        <a href="/about" class="px-4 py-2 rounded-xl hover:bg-white hover:text-[#FFC400] hover:shadow-sm transition">Biz haqimizda</a>
+        <a href="/contact" class="px-4 py-2 rounded-xl bg-white text-[#FFC400] shadow-sm">Aloqa</a>
+      </nav>
+      <a href="/#menu" class="bg-[#FFC400] hover:bg-[#ffcd2e] text-[#111827] px-4 py-2.5 rounded-xl font-bold text-sm">Buyurtma berish</a>
+    </div>
+  </header>
+
+  <section class="bg-[#121a2a] border-b border-white/5 text-white relative overflow-hidden">
+    <div class="absolute -top-16 -right-16 w-64 h-64 bg-[#FFC400]/10 rounded-full blur-3xl"></div>
+    <div class="max-w-6xl mx-auto px-4 py-14 md:py-18 grid md:grid-cols-2 gap-8 items-center">
+      <div class="reveal">
+        <p class="text-gray-300 font-semibold mb-2">Aloqa</p>
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Biz bilan bog'laning</h1>
+        <p class="text-gray-300 text-lg">Buyurtma, taklif yoki savollaringiz bo'lsa — qo'ng'iroq qiling yoki yozing. Milliy Food jamoasi sizga yordam berishga tayyor.</p>
+      </div>
+      <div class="reveal flex justify-center md:justify-end">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900&q=80&auto=format&fit=crop" alt="Milliy Food" class="rounded-3xl shadow-2xl w-full max-w-md object-cover aspect-[4/3]">
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-6xl mx-auto px-4 py-12">
+    <div class="grid lg:grid-cols-2 gap-8 items-start">
+      <div>
+        <p class="text-[#FFC400] font-semibold mb-2">Bog'lanish ma'lumotlari</p>
+        <h2 class="text-3xl font-extrabold mb-4">Har doim aloqadamiz</h2>
+        <p class="text-gray-400 mb-8">Quyidagi ma'lumotlar orqali bizga murojaat qilishingiz mumkin.</p>
+
+        <div class="space-y-4">
+          <div class="reveal bg-[#141c2b] rounded-2xl border border-white/10 p-5 flex items-start gap-4 hover:shadow-lg hover:-translate-y-0.5 transition duration-200">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center text-2xl shadow-sm">📍</div>
+            <div>
+              <div class="font-bold">Manzil</div>
+              <div class="text-gray-400" id="cAddress">Tashloq</div>
+              <div class="text-sm text-gray-500 mt-1">Farg'ona viloyati</div>
+            </div>
+          </div>
+          <div class="reveal bg-[#141c2b] rounded-2xl border border-white/10 p-5 flex items-start gap-4 hover:shadow-lg hover:-translate-y-0.5 transition duration-200">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center text-2xl shadow-sm">📞</div>
+            <div>
+              <div class="font-bold">Telefon</div>
+              <a id="cPhoneLink" href="tel:+998900000000" class="text-[#FFC400] font-semibold hover:underline"><span id="cPhone">+998 90 000 00 00</span></a>
+              <div class="text-sm text-gray-500 mt-1">Qo'ng'iroq yoki SMS</div>
+            </div>
+          </div>
+          <div class="reveal bg-[#141c2b] rounded-2xl border border-white/10 p-5 flex items-start gap-4 hover:shadow-lg hover:-translate-y-0.5 transition duration-200">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center text-2xl shadow-sm">🕐</div>
+            <div>
+              <div class="font-bold">Ish vaqti</div>
+              <div class="text-gray-400"><span id="cOpen">10:00</span> — <span id="cClose">23:00</span></div>
+              <div class="text-sm text-gray-500 mt-1">Har kuni</div>
+            </div>
+          </div>
+          <div class="reveal bg-[#141c2b] rounded-2xl border border-white/10 p-5 flex items-start gap-4 hover:shadow-lg hover:-translate-y-0.5 transition duration-200">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center text-2xl shadow-sm">🚚</div>
+            <div>
+              <div class="font-bold">Xizmatlar</div>
+              <div class="text-gray-400">Yetkazib berish va olib ketish</div>
+              <div class="text-sm text-gray-500 mt-1">Buyurtmani saytdan yoki telefon orqali bering</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        <div class="reveal bg-gradient-to-br from-[#121a2a] via-[#182235] to-[#0b1220] rounded-3xl p-8 text-white shadow-xl shadow-blue-200 relative overflow-hidden">
+          <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+          <h2 class="text-2xl font-extrabold mb-2">Tez buyurtma</h2>
+          <p class="text-gray-300 mb-6">Menyudan tanlang, savatga qo'shing va buyurtmani rasmiylashtiring. Hammasi bir necha daqiqada!</p>
+          <a href="/#menu" class="inline-block bg-white text-[#FFC400] px-6 py-3 rounded-xl font-bold hover:bg-white/5 transition">Menyuni ochish</a>
+        </div>
+
+        <div class="reveal bg-[#141c2b] rounded-3xl border border-white/10 p-6 hover:shadow-lg transition">
+          <h3 class="font-bold text-lg mb-4">Buyurtma kuzatish</h3>
+          <p class="text-sm text-gray-400 mb-4">Buyurtma raqamingiz bo'lsa, shu yerga kiriting:</p>
+          <div class="flex gap-2">
+            <input id="trackId" type="number" min="1" class="flex-1 border border-stone-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#FFC400]/50" placeholder="Masalan: 12">
+            <button onclick="trackOrder()" class="px-5 py-3 rounded-xl bg-[#FFC400] text-[#111827] font-semibold hover:bg-stone-800">Ochish</button>
+          </div>
+          <p class="text-xs text-gray-500 mt-3">Buyurtma sahifasida holatni real vaqtga yaqin ko'rasiz.</p>
+        </div>
+
+        <div class="reveal bg-[#141c2b] rounded-3xl border border-white/10 p-6 hover:shadow-lg transition">
+          <div class="flex items-center gap-4">
+            <img src="/static/img/logo.svg" alt="Milliy Food" class="w-20 h-20 rounded-2xl floaty">
+            <div>
+              <div class="font-extrabold text-xl">Milliy Food</div>
+              <div class="text-gray-400 text-sm">Sizning sevimli taomlaringiz — bir bosishda.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-stone-950 text-gray-300 py-8 mt-8">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="/static/img/logo.svg" alt="Milliy Food" class="w-10 h-10 rounded-xl bg-white p-0.5">
+        <span class="font-bold text-white">Milliy Food</span>
+      </div>
+      <div class="text-sm text-gray-500">© <span id="year"></span> Milliy Food. Tashloq.</div>
+      <div class="flex gap-4 text-sm">
+        <a href="/" class="hover:text-white">Bosh sahifa</a>
+        <a href="/about" class="hover:text-white">Biz haqimizda</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const obs=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target);}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+    function trackOrder()
+      const id = document.getElementById('trackId').value.trim();
+      if(!id) return;
+      window.location.href = '/order/' + encodeURIComponent(id);
+    }
+    fetch('/api/settings').then(r=>r.json()).then(s=>{
+      if(s.restaurant_address) document.getElementById('cAddress').textContent = s.restaurant_address;
+      if(s.restaurant_phone){ document.getElementById('cPhone').textContent = s.restaurant_phone; document.getElementById('cPhoneLink').href = 'tel:' + s.restaurant_phone.replace(/\s/g,''); }
+      if(s.open_time) document.getElementById('cOpen').textContent = s.open_time;
+      if(s.close_time) document.getElementById('cClose').textContent = s.close_time;
+    }).catch(()=>{});
+  </script>
+</body>
+</html>

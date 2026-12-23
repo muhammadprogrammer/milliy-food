@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <radialGradient id="tg" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ff8a8a"/>
+      <stop offset="45%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#c81e1e"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="url(#bg)"/>
+  <circle cx="256" cy="275" r="150" fill="url(#tg)" stroke="#7c2d12" stroke-width="10"/>
+  <ellipse cx="220" cy="255" rx="16" ry="20" fill="#2b2b2b"/>
+  <ellipse cx="292" cy="255" rx="16" ry="20" fill="#2b2b2b"/>
+  <circle cx="226" cy="248" r="6" fill="#fff"/>
+  <circle cx="298" cy="248" r="6" fill="#fff"/>
+  <path d="M220 305 C240 330 272 330 292 305" fill="none" stroke="#2b2b2b" stroke-width="8" stroke-linecap="round"/>
+  <path d="M256 145 C250 120 252 103 258 85" fill="none" stroke="#2f9e44" stroke-width="10" stroke-linecap="round"/>
+  <path d="M256 155 C226 153 196 163 170 183 C198 188 226 183 248 171 Z" fill="#4ade80" stroke="#2b2b2b" stroke-width="6"/>
+  <path d="M256 155 C286 153 316 163 342 183 C314 188 286 183 264 171 Z" fill="#4ade80" stroke="#2b2b2b" stroke-width="6"/>
+  <path d="M252 156 C242 132 228 114 210 100 C232 98 250 112 264 132 Z" fill="#4ade80" stroke="#2b2b2b" stroke-width="6"/>
+</svg>

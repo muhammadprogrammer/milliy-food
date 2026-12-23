@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin kirish — Milliy Food</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+    input{color-scheme:dark}
+  </style>
+</head>
+<body class="bg-slate-950 min-h-screen flex items-center justify-center px-4 text-slate-100">
+  <div class="w-full max-w-md bg-slate-900 rounded-3xl shadow-2xl shadow-black/40 border border-slate-800 p-8">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-blue-900/40">MF</div>
+      <div>
+        <div class="font-extrabold text-xl text-white">Milliy Food</div>
+        <div class="text-sm text-slate-400">Admin panel</div>
+      </div>
+    </div>
+    <h1 class="text-2xl font-extrabold mb-2 text-white">Kirish</h1>
+    <p class="text-slate-400 mb-6 text-sm">Buyurtmalar va menyuni boshqarish uchun parolni kiriting.</p>
+    {% if error %}
+    <div class="bg-red-500/10 text-red-300 border border-red-500/30 text-sm p-3 rounded-xl mb-4">{{ error }}</div>
+    {% endif %}
+    <form method="post" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-slate-300 mb-1">Parol</label>
+        <input type="password" name="password" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500" placeholder="Admin parol" />
+      </div>
+      <button class="w-full bg-orange-600 hover:bg-orange-500 text-white py-3 rounded-xl font-bold transition shadow-sm shadow-orange-900/30">Kirish</button>
+    </form>
+    <p class="text-xs text-slate-500 mt-5">Standart parol: <span class="font-mono text-slate-300">milliy2026</span> (o'zgartirish: ADMIN_PASSWORD muhit o'zgaruvchisi)</p>
+    <a href="/" class="inline-block mt-4 text-sm text-orange-400 hover:text-orange-300 font-medium">← Saytga qaytish</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" width="720" height="720" role="img" aria-label="Milliy Food oshpaz pomidor maskoti">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#2a2f1a" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tomato" cx="32%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#ffb4b4"/>
+      <stop offset="25%" stop-color="#ff5a52"/>
+      <stop offset="60%" stop-color="#e53935"/>
+      <stop offset="100%" stop-color="#a31212"/>
+    </radialGradient>
+    <radialGradient id="tomatoShade" cx="75%" cy="80%" r="60%">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#5c0b0b" stop-opacity="0.35"/>
+    </radialGradient>
+    <radialGradient id="gloss" cx="28%" cy="24%" r="26%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#86efac"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+    <linearGradient id="leaf2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#bbf7d0"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+    <linearGradient id="hat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dbe4ee"/>
+    </linearGradient>
+    <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fffb"/>
+      <stop offset="100%" stop-color="#b7f0c9"/>
+    </linearGradient>
+    <linearGradient id="pizzaCrust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="pizzaCheese" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-10%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- background glow -->
+  <ellipse cx="360" cy="380" rx="290" ry="250" fill="url(#bgGlow)"/>
+  <ellipse cx="360" cy="420" rx="220" ry="70" fill="#000" opacity="0.25"/>
+
+  <!-- floating elements -->
+  <g filter="url(#softGlow)">
+    <circle cx="120" cy="210" r="10" fill="#FFC400" opacity="0.9"/>
+    <circle cx="610" cy="180" r="8" fill="#FFC400" opacity="0.8"/>
+    <circle cx="590" cy="520" r="6" fill="#86efac" opacity="0.8"/>
+  </g>
+  <!-- tomato slices -->
+  <g opacity="0.95">
+    <g transform="translate(610,300) rotate(18)">
+      <circle r="38" fill="#ff6b6b" stroke="#e53935" stroke-width="4"/>
+      <circle r="28" fill="#ff8a80"/>
+      <g fill="#ff5252">
+        <ellipse cx="0" cy="-14" rx="7" ry="10"/><ellipse cx="13" cy="-5" rx="7" ry="10" transform="rotate(72 13 -5)"/>
+        <ellipse cx="8" cy="12" rx="7" ry="10" transform="rotate(144 8 12)"/><ellipse cx="-8" cy="12" rx="7" ry="10" transform="rotate(216 -8 12)"/>
+        <ellipse cx="-13" cy="-5" rx="7" ry="10" transform="rotate(288 -13 -5)"/>
+      </g>
+      <circle r="5" fill="#ffd54f"/>
+    </g>
+    <g transform="translate(95,470) rotate(-15)">
+      <circle r="30" fill="#ff6b6b" stroke="#e53935" stroke-width="4"/>
+      <circle r="22" fill="#ff8a80"/>
+      <g fill="#ff5252">
+        <ellipse cx="0" cy="-10" rx="5" ry="8"/><ellipse cx="10" cy="-4" rx="5" ry="8" transform="rotate(72 10 -4)"/>
+        <ellipse cx="6" cy="9" rx="5" ry="8" transform="rotate(144 6 9)"/><ellipse cx="-6" cy="9" rx="5" ry="8" transform="rotate(216 -6 9)"/>
+        <ellipse cx="-10" cy="-4" rx="5" ry="8" transform="rotate(288 -10 -4)"/>
+      </g>
+      <circle r="4" fill="#ffd54f"/>
+    </g>
+  </g>
+  <!-- leaves floating -->
+  <g fill="url(#leaf)">
+    <path d="M560 430 C590 400 625 400 650 420 C620 435 590 435 560 430 Z" stroke="#2f855a" stroke-width="2"/>
+    <path d="M80 320 C55 290 60 255 85 235 C95 270 100 295 80 320 Z" stroke="#2f855a" stroke-width="2"/>
+    <path d="M640 560 C615 540 610 510 625 490 C645 515 650 540 640 560 Z" stroke="#2f855a" stroke-width="2"/>
+  </g>
+  <!-- steam -->
+  <g stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.35">
+    <path d="M520 170 C505 150 515 135 500 115"/>
+    <path d="M555 185 C540 160 550 145 535 120"/>
+    <path d="M585 165 C570 145 580 130 565 110"/>
+  </g>
+
+  <!-- legs -->
+  <g stroke="#2b2b2b" stroke-width="10" stroke-linecap="round" fill="none">
+    <path d="M320 545 C308 585 292 615 278 645"/>
+    <path d="M410 545 C422 585 440 615 455 645"/>
+  </g>
+  <!-- shoes -->
+  <g filter="url(#shadow)">
+    <g>
+      <ellipse cx="262" cy="654" rx="58" ry="26" fill="url(#shoe)" stroke="#2b2b2b" stroke-width="8"/>
+      <path d="M210 652 C220 632 242 622 262 622 C286 622 310 632 320 652" fill="#dcfce7" stroke="#2b2b2b" stroke-width="6"/>
+      <path d="M228 648 L302 648" stroke="#86efac" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g>
+      <ellipse cx="472" cy="654" rx="58" ry="26" fill="url(#shoe)" stroke="#2b2b2b" stroke-width="8"/>
+      <path d="M420 652 C430 632 452 622 472 622 C496 622 520 632 530 652" fill="#dcfce7" stroke="#2b2b2b" stroke-width="6"/>
+      <path d="M438 648 L512 648" stroke="#86efac" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- body -->
+  <g filter="url(#shadow)">
+    <path d="M365 240 C250 240 165 315 165 430 C165 540 245 585 365 585 C485 585 565 540 565 430 C565 315 480 240 365 240 Z" fill="url(#tomato)" stroke="#2b2b2b" stroke-width="11"/>
+    <path d="M365 240 C250 240 165 315 165 430 C165 540 245 585 365 585 C485 585 565 540 565 430 C565 315 480 240 365 240 Z" fill="url(#tomatoShade)"/>
+    <ellipse cx="285" cy="340" rx="78" ry="60" fill="url(#gloss)"/>
+    <ellipse cx="260" cy="325" rx="22" ry="14" fill="#fff" opacity="0.75"/>
+    <path d="M250 315 C290 285 340 282 370 300" fill="none" stroke="#991b1b" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
+    <ellipse cx="245" cy="455" rx="28" ry="16" fill="#fb7185" opacity="0.65"/>
+    <ellipse cx="485" cy="455" rx="28" ry="16" fill="#fb7185" opacity="0.65"/>
+  </g>
+
+  <!-- chef scarf/apron hint -->
+  <path d="M285 520 C320 545 410 545 445 520 C430 565 400 585 365 585 C330 585 300 565 285 520 Z" fill="#fff" stroke="#2b2b2b" stroke-width="7" opacity="0.95"/>
+  <path d="M345 545 L365 575 L385 545" fill="none" stroke="#d1d5db" stroke-width="4"/>
+
+  <!-- arms -->
+  <g stroke="#2b2b2b" stroke-width="10" stroke-linecap="round" fill="none">
+    <path d="M185 420 C135 430 105 455 95 490"/>
+    <path d="M545 420 C595 425 625 445 640 470"/>
+  </g>
+  <!-- left glove waving -->
+  <g>
+    <ellipse cx="90" cy="500" rx="28" ry="24" fill="#fff" stroke="#2b2b2b" stroke-width="8"/>
+    <circle cx="70" cy="484" r="9" fill="#fff" stroke="#2b2b2b" stroke-width="6"/>
+    <circle cx="90" cy="474" r="9" fill="#fff" stroke="#2b2b2b" stroke-width="6"/>
+    <circle cx="110" cy="482" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="6"/>
+  </g>
+  <!-- right glove holding pizza tray -->
+  <g>
+    <ellipse cx="645" cy="478" rx="28" ry="24" fill="#fff" stroke="#2b2b2b" stroke-width="8"/>
+    <circle cx="628" cy="460" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="6"/>
+    <circle cx="646" cy="454" r="9" fill="#fff" stroke="#2b2b2b" stroke-width="6"/>
+    <circle cx="664" cy="462" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="6"/>
+  </g>
+
+  <!-- pizza -->
+  <g transform="translate(560,420) rotate(-12)">
+    <ellipse cx="0" cy="10" rx="108" ry="30" fill="#000" opacity="0.15"/>
+    <!-- crust -->
+    <path d="M-110 0 L0 -120 L110 0 A110 40 0 0 1 -110 0 Z" fill="url(#pizzaCrust)" stroke="#2b2b2b" stroke-width="7"/>
+    <!-- cheese -->
+    <path d="M-92 0 L0 -98 L92 0 A92 32 0 0 1 -92 0 Z" fill="url(#pizzaCheese)"/>
+    <!-- sauce drips -->
+    <path d="M-70 -10 C-50 -20 -30 -5 -10 -15 C10 -25 35 -10 55 -18 C72 -24 85 -10 90 -5" fill="none" stroke="#ef4444" stroke-width="8" stroke-linecap="round"/>
+    <!-- pepperoni -->
+    <circle cx="-30" cy="-30" r="16" fill="#dc2626" stroke="#b91c1c" stroke-width="2"/>
+    <circle cx="25" cy="-45" r="15" fill="#dc2626" stroke="#b91c1c" stroke-width="2"/>
+    <circle cx="45" cy="-5" r="14" fill="#dc2626" stroke="#b91c1c" stroke-width="2"/>
+    <circle cx="-55" cy="-5" r="14" fill="#dc2626" stroke="#b91c1c" stroke-width="2"/>
+    <circle cx="0" cy="-65" r="13" fill="#dc2626" stroke="#b91c1c" stroke-width="2"/>
+    <!-- basil -->
+    <path d="M-5 -15 C-15 -30 -5 -40 5 -35 C15 -40 25 -28 12 -15 Z" fill="#4ade80" stroke="#16a34a" stroke-width="2"/>
+    <path d="M55 -35 C45 -48 55 -58 65 -52 C75 -56 82 -44 68 -34 Z" fill="#4ade80" stroke="#16a34a" stroke-width="2"/>
+    <!-- cheese shine -->
+    <path d="M-60 -20 C-30 -45 20 -55 60 -30" fill="none" stroke="#fff7cc" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- chef hat -->
+  <g filter="url(#shadow)">
+    <path d="M270 250 C270 190 300 150 365 140 C430 150 460 190 460 250 Z" fill="url(#hat)" stroke="#2b2b2b" stroke-width="9"/>
+    <ellipse cx="365" cy="250" rx="110" ry="28" fill="#f1f5f9" stroke="#2b2b2b" stroke-width="9"/>
+    <path d="M315 200 C315 175 335 160 365 155 C395 160 415 175 415 200" fill="none" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+    <path d="M340 235 C340 215 350 205 365 202 C380 205 390 215 390 235" fill="none" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- face -->
+  <g>
+    <path d="M305 370 C325 355 345 355 365 368" fill="none" stroke="#2b2b2b" stroke-width="6" stroke-linecap="round"/>
+    <path d="M395 368 C415 355 435 355 455 370" fill="none" stroke="#2b2b2b" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="330" cy="405" rx="22" ry="26" fill="#1f1f1f"/>
+    <ellipse cx="430" cy="405" rx="22" ry="26" fill="#1f1f1f"/>
+    <circle cx="338" cy="396" r="9" fill="#fff"/>
+    <circle cx="438" cy="396" r="9" fill="#fff"/>
+    <circle cx="325" cy="414" r="4" fill="#fff" opacity="0.85"/>
+    <circle cx="425" cy="414" r="4" fill="#fff" opacity="0.85"/>
+    <path d="M375 422 C368 435 370 445 380 450 C390 445 392 435 385 422" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M325 462 C350 500 410 500 435 462" fill="#7f1d1d" stroke="#2b2b2b" stroke-width="8" stroke-linecap="round"/>
+    <path d="M338 466 C355 490 405 490 422 466 C398 478 362 478 338 466 Z" fill="#fff"/>
+    <path d="M352 488 C368 500 392 500 408 488 C388 496 372 496 352 488 Z" fill="#fb7185"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#FFC400">
+    <path d="M120 560 L128 540 L136 560 L156 568 L136 576 L128 596 L120 576 L100 568 Z"/>
+    <path d="M620 620 L626 606 L632 620 L646 626 L632 632 L626 646 L620 632 L606 626 Z"/>
+  </g>
+</svg>

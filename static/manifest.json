@@ -1,0 +1,17 @@
+{
+  "name": "Milliy Food - Tashloq",
+  "short_name": "Milliy Food",
+  "description": "Milliy Food Tashloq — onlayn buyurtma",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F9FF",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "/static/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

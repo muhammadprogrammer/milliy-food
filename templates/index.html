@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Milliy Food — Tashloq | Onlayn buyurtma</title>
+  <meta name="description" content="Milliy Food Tashloq — pizza, burger, milliy taomlar va ichimliklar. Onlayn buyurtma, tez yetkazib berish." />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="icon" href="/static/img/logo.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#172554' },
+            mf: { dark:'#0b1220', panel:'#121a2a', card:'#151d2e' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior:smooth; }
+    body { font-family:'Plus Jakarta Sans',system-ui,sans-serif; background:#0b1220; color:#f5f7fb; overflow-x:hidden; }
+    .glass { background: rgba(255,255,255,0.04); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border:1px solid rgba(255,255,255,0.08); }
+    .glass-strong { background: rgba(20,28,45,0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border:1px solid rgba(255,255,255,0.08); }
+    .yellow-glow { box-shadow: 0 10px 30px rgba(255,196,0,0.25); }
+    .card-hover { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 45px rgba(0,0,0,0.35); border-color: rgba(255,196,0,0.25); }
+    .modal { display:none; }
+    .modal.open { display:flex; }
+    .line-clamp-2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    @keyframes floaty { 0%,100%{ transform: translateY(0px);} 50%{ transform: translateY(-14px);} }
+    @keyframes fadeUp { from{opacity:0; transform:translateY(24px);} to{opacity:1; transform:translateY(0);} }
+    @keyframes pulseSoft { 0%,100%{ box-shadow:0 0 0 0 rgba(34,197,94,0.5);} 50%{ box-shadow:0 0 0 6px rgba(34,197,94,0);} }
+    .floaty { animation: floaty 5s ease-in-out infinite; }
+    .fade-up { animation: fadeUp .8s ease both; }
+    .fade-up-d1 { animation: fadeUp .8s ease .1s both; }
+    .fade-up-d2 { animation: fadeUp .8s ease .2s both; }
+    .fade-up-d3 { animation: fadeUp .8s ease .35s both; }
+    .status-dot { animation: pulseSoft 1.8s infinite; }
+    .reveal { opacity:0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.show { opacity:1; transform: translateY(0); }
+    @keyframes slideUp { from { transform: translateY(20px); opacity:0 } to { transform: translateY(0); opacity:1 } }
+    .animate-slide-up { animation: slideUp .25s ease; }
+    .nav-link { color:#d7dce5; transition: color .2s ease; position:relative; }
+    .nav-link:hover { color:#FFC400; }
+    .category-pill { transition: all .2s ease; }
+    .category-pill:hover { transform: translateY(-2px); border-color: rgba(255,196,0,0.35); color:#fff; }
+    .search-input::placeholder { color:#8a93a3; }
+    .hero-grid-bg {
+      background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .floaty,.fade-up,.fade-up-d1,.fade-up-d2,.fade-up-d3,.reveal { animation:none !important; transition:none !important; opacity:1 !important; transform:none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Top Info Bar -->
+  <div class="bg-[#05080f] border-b border-white/5 text-[13px]">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-gray-300">
+        <span class="inline-flex items-center gap-2"><svg class="w-4 h-4 text-[#FFC400]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span data-setting="address">Tashloq</span></span>
+        <span class="inline-flex items-center gap-2"><svg class="w-4 h-4 text-[#FFC400]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span id="topHours">10:00 – 23:00</span></span>
+        <span class="inline-flex items-center gap-2"><span class="text-[#FFC400]">🔥</span>Issiq yetkazib berish</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <a href="tel:+998900000000" data-setting="phone-link" class="inline-flex items-center gap-2 text-gray-200 hover:text-white transition">
+          <svg class="w-4 h-4 text-[#FFC400]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <span data-setting="phone">+998 90 000 00 00</span>
+        </a>
+        <span class="inline-flex items-center gap-2 text-green-400 font-medium">
+          <span class="w-2 h-2 bg-green-400 rounded-full status-dot"></span>Hozir ochiq
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-[#0b1220]/80 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-3 shrink-0">
+        <div class="w-12 h-12 rounded-2xl bg-[#141c2b] border border-white/10 flex items-center justify-center overflow-hidden shadow-lg">
+          <img src="/static/img/logo.svg" alt="Milliy Food" class="w-11 h-11 object-contain" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'text-[#FFC400] font-black\'>MF</span>'">
+        </div>
+        <div>
+          <div class="text-[22px] leading-none font-extrabold tracking-tight text-white">Milliy <span class="text-[#FFC400]">Food</span></div>
+          <div class="text-[10px] tracking-[0.22em] text-gray-400 mt-1 font-semibold">MAZALI • TEZ • ISHONCHLI</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-[15px] font-medium">
+        <a href="#menu" class="nav-link">Menyu</a>
+        <a href="#about" class="nav-link">Biz haqimizda</a>
+        <a href="#why" class="nav-link">Nega biz?</a>
+        <a href="#faq" class="nav-link">Savollar</a>
+        <a href="/contact" class="nav-link">Aloqa</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden md:flex items-center gap-2 bg-white/5 border border-white/10 rounded-2xl px-4 py-2.5 min-w-[220px]">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+          <input id="menuSearch" oninput="handleSearch(this.value); const m=document.getElementById('menuSearchMobile'); if(m) m.value=this.value;" class="search-input bg-transparent outline-none text-sm text-white w-full" placeholder="Qidirish..." />
+        </div>
+        <button onclick="openCart()" class="relative inline-flex items-center gap-2 bg-[#FFC400] hover:bg-[#ffcd2e] text-[#111827] px-5 py-3 rounded-2xl font-bold transition yellow-glow">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <span class="hidden sm:inline">Savatcha</span>
+          <span id="cartBadge" class="absolute -top-2 -right-2 min-w-[22px] h-[22px] px-1 bg-white text-[#111827] text-xs rounded-full flex items-center justify-center font-extrabold border-2 border-[#0b1220]">0</span>
+        </button>
+      </div>
+    </div>
+    <!-- mobile nav -->
+    <div class="lg:hidden border-t border-white/5 px-4 sm:px-6 py-3 flex gap-4 overflow-x-auto text-sm text-gray-300">
+      <a href="#menu" class="hover:text-[#FFC400] whitespace-nowrap">Menyu</a>
+      <a href="#about" class="hover:text-[#FFC400] whitespace-nowrap">Biz haqimizda</a>
+      <a href="#why" class="hover:text-[#FFC400] whitespace-nowrap">Nega biz?</a>
+      <a href="#faq" class="hover:text-[#FFC400] whitespace-nowrap">Savollar</a>
+      <a href="/contact" class="hover:text-[#FFC400] whitespace-nowrap">Aloqa</a>
+    </div>
+    <div class="md:hidden border-t border-white/5 px-4 sm:px-6 py-3">
+      <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-2xl px-4 py-2.5">
+        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+        <input id="menuSearchMobile" oninput="handleSearch(this.value); const d=document.getElementById('menuSearch'); if(d) d.value=this.value;" class="search-input bg-transparent outline-none text-sm text-white w-full" placeholder="Taom qidirish..." />
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden hero-grid-bg">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute -top-20 left-[-100px] w-[420px] h-[420px] bg-[#FFC400]/10 rounded-full blur-[120px]"></div>
+      <div class="absolute top-40 right-[10%] w-[320px] h-[320px] bg-green-500/10 rounded-full blur-[120px]"></div>
+      <div class="absolute bottom-0 left-1/3 w-[500px] h-[200px] bg-[#FFC400]/5 rounded-full blur-[100px]"></div>
+    </div>
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 pt-8 pb-8 md:pt-16 md:pb-10 relative">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div class="fade-up">
+          <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 text-sm text-gray-200 mb-7">
+            <span class="text-[#FFC400]">⚡</span>
+            <span>Hozir buyurtma qabul qilamiz: <span class="text-white font-semibold">10:00 – 23:00</span></span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[68px] leading-[1.05] font-black tracking-tight mb-6">
+            <span class="text-white block">Tashloqning eng</span>
+            <span class="text-[#FFC400] block">mazali taomlari</span>
+          </h1>
+
+          <p class="text-gray-400 text-lg leading-relaxed max-w-[620px] mb-8">
+            Pizza, burger, milliy taomlar va ichimliklar — hammasi bir joyda. Onlayn buyurtma bering, biz tez yetkazamiz yoki olib ketishingizga tayyorlab qo‘yamiz.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 mb-10">
+            <a href="#menu" class="inline-flex items-center gap-2 bg-[#FFC400] hover:bg-[#ffcd2e] text-[#111827] px-7 py-4 rounded-2xl font-bold text-base transition yellow-glow">
+              Menyuni ko‘rish
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="/contact" class="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white px-7 py-4 rounded-2xl font-semibold text-base transition">
+              Biz bilan bog‘lanish
+            </a>
+          </div>
+
+          <div class="flex flex-wrap gap-x-8 gap-y-3 text-gray-300">
+            <div class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-[#FFC400]/10 flex items-center justify-center text-[#FFC400]">🚚</span><span class="font-medium">Tez yetkazib berish</span></div>
+            <div class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-[#FFC400]/10 flex items-center justify-center text-[#FFC400]">🥗</span><span class="font-medium">Yangi mahsulotlar</span></div>
+            <div class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-[#FFC400]/10 flex items-center justify-center text-[#FFC400]">💳</span><span class="font-medium">Naqd / Karta</span></div>
+          </div>
+        </div>
+
+        <div class="relative fade-up-d2">
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div class="w-[420px] h-[420px] bg-[#FFC400]/10 rounded-full blur-3xl"></div>
+          </div>
+          <!-- promo badge -->
+          <div class="absolute left-0 top-2 sm:top-10 z-20 glass-strong rounded-2xl px-4 sm:px-5 py-3 sm:py-4 shadow-2xl max-w-[210px] sm:max-w-[260px]">
+            <div class="text-[11px] sm:text-xs text-gray-400 mb-1">Bugungi aksiya</div>
+            <div class="font-extrabold text-white text-base sm:text-lg leading-tight">MILLIY10</div>
+            <div class="text-[#FFC400] font-semibold text-xs sm:text-sm mt-1">10% chegirma</div>
+          </div>
+          <!-- mascot -->
+          <div class="relative z-10 flex justify-center lg:justify-end pt-10 sm:pt-0">
+            <img src="/static/img/hero-mascot.svg" alt="Milliy Food oshpaz pomidor maskoti" class="w-full max-w-[340px] sm:max-w-[480px] lg:max-w-[620px] drop-shadow-2xl floaty" />
+          </div>
+          <!-- customer choice card -->
+          <div class="absolute right-0 sm:right-6 bottom-2 sm:bottom-6 z-20 glass-strong rounded-2xl px-4 sm:px-5 py-3 sm:py-4 shadow-2xl">
+            <div class="flex items-center gap-3">
+              <div class="flex -space-x-2">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FFC400] border-2 border-[#121a2a] flex items-center justify-center text-[#111827] font-bold text-[10px] sm:text-xs">A</div>
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-green-400 border-2 border-[#121a2a] flex items-center justify-center text-[#111827] font-bold text-[10px] sm:text-xs">D</div>
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-orange-400 border-2 border-[#121a2a] flex items-center justify-center text-[#111827] font-bold text-[10px] sm:text-xs">J</div>
+              </div>
+              <div>
+                <div class="text-white font-bold text-xs sm:text-sm">Mijozlar tanlovi</div>
+                <div class="text-[#FFC400] text-[11px] sm:text-xs">★★★★★ 4.9/5</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats panel -->
+      <div class="mt-10 md:mt-14 fade-up-d3">
+        <div class="glass-strong rounded-[28px] p-4 sm:p-5 md:p-7 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-[#FFC400]/10 flex items-center justify-center text-[#FFC400] shrink-0">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <div>
+              <div class="text-3xl font-extrabold text-white">20+</div>
+              <div class="text-sm text-gray-400 mt-1">Menyu taomlari</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-[#FFC400]/10 flex items-center justify-center text-[#FFC400] shrink-0">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <div>
+              <div class="text-3xl font-extrabold text-white">30 daq</div>
+              <div class="text-sm text-gray-400 mt-1">O‘rtacha yetkazish</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-[#FFC400]/10 flex items-center justify-center text-[#FFC400] shrink-0">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <div class="text-3xl font-extrabold text-white">100%</div>
+              <div class="text-sm text-gray-400 mt-1">Mamun mijozlar</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-[#FFC400]/10 flex items-center justify-center text-[#FFC400] shrink-0">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <div class="text-3xl font-extrabold text-white">Har kuni</div>
+              <div class="text-sm text-gray-400 mt-1">10:00 – 23:00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu" class="max-w-[1400px] mx-auto px-4 sm:px-6 py-16 md:py-20">
+    <div class="flex flex-col xl:flex-row xl:items-end xl:justify-between gap-8 mb-10">
+      <div class="max-w-2xl">
+        <p class="text-[#FFC400] font-semibold mb-3">Bizning menyu</p>
+        <h2 class="text-4xl md:text-5xl font-black text-white leading-tight mb-4">Nimani buyurtma qilamiz?</h2>
+        <p class="text-gray-400 text-lg">Sevimli taomingizni tanlang va bir necha bosishda buyurtma bering.</p>
+        <p id="menuCount" class="text-[#FFC400] font-semibold mt-3">200+ taom mavjud</p>
+      </div>
+      <div id="categoryFilters" class="flex flex-wrap gap-3 xl:justify-end"></div>
+    </div>
+
+    <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- items -->
+    </div>
+    <div id="menuLoading" class="text-center py-16 text-gray-500">Menyu yuklanmoqda...</div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="max-w-[1400px] mx-auto px-4 sm:px-6 py-10 md:py-16">
+    <div class="grid lg:grid-cols-2 gap-10 items-center reveal">
+      <div class="relative group">
+        <div class="absolute -inset-4 bg-[#FFC400]/5 group-hover:bg-blue-500/10 rounded-[32px] blur-2xl transition-all duration-500"></div>
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1000&q=80&auto=format&fit=crop" alt="Milliy Food" class="relative rounded-[28px] w-full object-cover aspect-[4/3] border border-white/10 shadow-2xl transition duration-500 group-hover:scale-[1.02] group-hover:shadow-[0_25px_60px_rgba(37,99,235,0.25)]">
+        <div class="absolute bottom-5 left-5 glass-strong rounded-2xl px-4 py-3">
+          <div class="text-[#FFC400] font-extrabold text-lg">Milliy Food</div>
+          <div class="text-xs text-gray-400">Tashloq • Har kuni ochiq</div>
+        </div>
+      </div>
+      <div>
+        <p class="text-[#FFC400] font-semibold mb-3">Biz haqimizda</p>
+        <h2 class="text-3xl md:text-5xl font-black text-white mb-5 leading-tight">Mazali taom, tez xizmat</h2>
+        <p class="text-gray-400 leading-relaxed mb-5">Milliy Food — Tashloqdagi zamonaviy taom yetkazib berish xizmati. Biz pizza, burger, milliy taomlar va ichimliklarni sifatli mahsulotlardan tayyorlaymiz.</p>
+        <p class="text-gray-400 leading-relaxed mb-8">Buyurtmangizni tez qabul qilamiz, ehtiyotkorlik bilan tayyorlaymiz va issig‘icha yetkazib beramiz.</p>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="group rounded-2xl p-5 border border-white/10 bg-[#141c2b] transition-all duration-300 hover:-translate-y-2 hover:bg-[#16305f] hover:border-blue-400/40 hover:shadow-[0_20px_50px_rgba(37,99,235,0.25)]">
+            <div class="w-12 h-12 rounded-xl bg-[#FFC400]/10 group-hover:bg-blue-500/25 flex items-center justify-center text-2xl mb-3 transition-all duration-300 group-hover:scale-110">🍕</div>
+            <div class="font-bold text-white group-hover:text-blue-100 transition-colors">Sifatli mahsulot</div>
+            <div class="text-sm text-gray-400 mt-1 group-hover:text-blue-100/80 transition-colors">Har kuni yangi</div>
+          </div>
+          <div class="group rounded-2xl p-5 border border-white/10 bg-[#141c2b] transition-all duration-300 hover:-translate-y-2 hover:bg-[#16305f] hover:border-blue-400/40 hover:shadow-[0_20px_50px_rgba(37,99,235,0.25)]">
+            <div class="w-12 h-12 rounded-xl bg-[#FFC400]/10 group-hover:bg-blue-500/25 flex items-center justify-center text-2xl mb-3 transition-all duration-300 group-hover:scale-110">🚀</div>
+            <div class="font-bold text-white group-hover:text-blue-100 transition-colors">Tez xizmat</div>
+            <div class="text-sm text-gray-400 mt-1 group-hover:text-blue-100/80 transition-colors">Qulay buyurtma</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why us -->
+  <section id="why" class="max-w-[1400px] mx-auto px-4 sm:px-6 py-10 md:py-16">
+    <div class="text-center mb-12 reveal">
+      <p class="text-[#FFC400] font-semibold mb-3">Nega biz?</p>
+      <h2 class="text-3xl md:text-5xl font-black text-white">Mijozlarimiz bizni tanlaydi</h2>
+      <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Sifat, tezlik va qulaylik — Milliy Foodning asosiy ustunliklari. Har bir detal siz uchun o‘ylangan.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="why-card reveal group relative overflow-hidden rounded-[28px] p-7 border border-white/10 bg-[#141c2b] transition-all duration-300 hover:-translate-y-2 hover:bg-[#16305f] hover:border-blue-400/40 hover:shadow-[0_20px50px_rgba(37,99,235,0.25)]">
+        <div class="absolute -top-10 -right-10 w-28 h-28 bg-blue-500/0 group-hover:bg-blue-500/20 rounded-full blur-2xl transition-all duration-300"></div>
+        <div class="w-16 h-16 bg-[#FFC400]/10 group-hover:bg-blue-500/25 rounded-2xl flex items-center justify-center text-3xl mb-6 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">🥗</div>
+        <h3 class="font-bold text-xl mb-3 text-white group-hover:text-blue-100 transition-colors">Yangi ingredientlar</h3>
+        <p class="text-gray-400 text-sm leading-relaxed group-hover:text-blue-100/80 transition-colors">Har bir taom sifatli va yangi mahsulotlardan tayyorlanadi. Ta'm har doim yangidek.</p>
+        <div class="mt-5 h-1 w-12 bg-[#FFC400] group-hover:w-full group-hover:bg-blue-400 rounded-full transition-all duration-500"></div>
+      </div>
+      <div class="why-card reveal group relative overflow-hidden rounded-[28px] p-7 border border-white/10 bg-[#141c2b] transition-all duration-300 hover:-translate-y-2 hover:bg-[#16305f] hover:border-blue-400/40 hover:shadow-[0_20px_50px_rgba(37,99,235,0.25)]" style="transition-delay:.05s">
+        <div class="absolute -top-10 -right-10 w-28 h-28 bg-blue-500/0 group-hover:bg-blue-500/20 rounded-full blur-2xl transition-all duration-300"></div>
+        <div class="w-16 h-16 bg-[#FFC400]/10 group-hover:bg-blue-500/25 rounded-2xl flex items-center justify-center text-3xl mb-6 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">🚚</div>
+        <h3 class="font-bold text-xl mb-3 text-white group-hover:text-blue-100 transition-colors">Tez yetkazib berish</h3>
+        <p class="text-gray-400 text-sm leading-relaxed group-hover:text-blue-100/80 transition-colors">Buyurtmangizni imkon qadar tez va issig‘icha yetkazamiz. Vaqtingiz tejalsin.</p>
+        <div class="mt-5 h-1 w-12 bg-[#FFC400] group-hover:w-full group-hover:bg-blue-400 rounded-full transition-all duration-500"></div>
+      </div>
+      <div class="why-card reveal group relative overflow-hidden rounded-[28px] p-7 border border-white/10 bg-[#141c2b] transition-all duration-300 hover:-translate-y-2 hover:bg-[#16305f] hover:border-blue-400/40 hover:shadow-[0_20px_50px_rgba(37,99,235,0.25)]" style="transition-delay:.1s">
+        <div class="absolute -top-10 -right-10 w-28 h-28 bg-blue-500/0 group-hover:bg-blue-500/20 rounded-full blur-2xl transition-all duration-300"></div>
+        <div class="w-16 h-16 bg-[#FFC400]/10 group-hover:bg-blue-500/25 rounded-2xl flex items-center justify-center text-3xl mb-6 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">📱</div>
+        <h3 class="font-bold text-xl mb-3 text-white group-hover:text-blue-100 transition-colors">Oson buyurtma</h3>
+        <p class="text-gray-400 text-sm leading-relaxed group-hover:text-blue-100/80 transition-colors">Bir necha bosishda buyurtma bering — sayt orqali qulay, tez va tushunarli.</p>
+        <div class="mt-5 h-1 w-12 bg-[#FFC400] group-hover:w-full group-hover:bg-blue-400 rounded-full transition-all duration-500"></div>
+      </div>
+      <div class="why-card reveal group relative overflow-hidden rounded-[28px] p-7 border border-white/10 bg-[#141c2b] transition-all duration-300 hover:-translate-y-2 hover:bg-[#16305f] hover:border-blue-400/40 hover:shadow-[0_20px_50px_rgba(37,99,235,0.25)]" style="transition-delay:.15s">
+        <div class="absolute -top-10 -right-10 w-28 h-28 bg-blue-500/0 group-hover:bg-blue-500/20 rounded-full blur-2xl transition-all duration-300"></div>
+        <div class="w-16 h-16 bg-[#FFC400]/10 group-hover:bg-blue-500/25 rounded-2xl flex items-center justify-center text-3xl mb-6 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">💛</div>
+        <h3 class="font-bold text-xl mb-3 text-white group-hover:text-blue-100 transition-colors">Mijozlar ishonchi</h3>
+        <p class="text-gray-400 text-sm leading-relaxed group-hover:text-blue-100/80 transition-colors">Har bir mijozga e’tibor va sifatli xizmat ko‘rsatamiz. Ishonchingiz — biz uchun muhim.</p>
+        <div class="mt-5 h-1 w-12 bg-[#FFC400] group-hover:w-full group-hover:bg-blue-400 rounded-full transition-all duration-500"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="max-w-[1000px] mx-auto px-4 sm:px-6 py-10 md:py-16">
+    <div class="text-center mb-10 reveal">
+      <p class="text-[#FFC400] font-semibold mb-3">Savollar</p>
+      <h2 class="text-3xl md:text-5xl font-black text-white">Ko‘p so‘raladigan savollar</h2>
+      <p class="text-gray-400 mt-4">Eng ko‘p beriladigan savollarga qisqa javoblar.</p>
+    </div>
+    <div class="space-y-4 reveal">
+      <details class="faq-card group relative overflow-hidden rounded-2xl border border-white/10 bg-[#141c2b] p-5 transition-all duration-300 hover:-translate-y-1 hover:bg-[#16305f] hover:border-blue-400/40 hover:shadow-[0_16px_40px_rgba(37,99,235,0.22)]">
+        <summary class="font-semibold cursor-pointer list-none flex items-center justify-between text-white gap-4">
+          <span class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-[#FFC400]/10 group-hover:bg-blue-500/25 flex items-center justify-center text-[#FFC400] group-hover:text-blue-200 transition">?</span>Yetkazib berish qancha turadi?</span>
+          <span class="w-9 h-9 rounded-full bg-white/5 group-hover:bg-blue-500/20 flex items-center justify-center text-[#FFC400] group-hover:text-blue-200 group-open:rotate-45 transition text-xl leading-none">+</span>
+        </summary>
+        <p class="text-gray-400 mt-4 text-sm leading-relaxed pl-12 group-hover:text-blue-100/80 transition-colors">Yetkazib berish narxi buyurtma summasi va manzilga bog‘liq. Belgilangan summadan yuqori bo‘lsa yetkazib berish bepul bo‘lishi mumkin.</p>
+      </details>
+      <details class="faq-card group relative overflow-hidden rounded-2xl border border-white/10 bg-[#141c2b] p-5 transition-all duration-300 hover:-translate-y-1 hover:bg-[#16305f] hover:border-blue-400/40 hover:shadow-[0_16px_40px_rgba(37,99,235,0.22)]">
+        <summary class="font-semibold cursor-pointer list-none flex items-center justify-between text-white gap-4">
+          <span class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-[#FFC400]/10 group-hover:bg-blue-500/25 flex items-center justify-center text-[#FFC400] group-hover:text-blue-200 transition">?</span>Qanday to‘lov turlari bor?</span>
+          <span class="w-9 h-9 rounded-full bg-white/5 group-hover:bg-blue-500/20 flex items-center justify-center text-[#FFC400] group-hover:text-blue-200 group-open:rotate-45 transition text-xl leading-none">+</span>
+        </summary>
+        <p class="text-gray-400 mt-4 text-sm leading-relaxed pl-12 group-hover:text-blue-100/80 transition-colors">Naqd pul va karta orqali to‘lov mavjud. Onlayn to‘lov integratsiyasi ham qo‘shish mumkin.</p>
+      </details>
+      <details class="faq-card group relative overflow-hidden rounded-2xl border border-white/10 bg-[#141c2b] p-5 transition-all duration-300 hover:-translate-y-1 hover:bg-[#16305f] hover:border-blue-400/40 hover:shadow-[0_16px_40px_rgba(37,99,235,0.22)]">
+        <summary class="font-semibold cursor-pointer list-none flex items-center justify-between text-white gap-4">
+          <span class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-[#FFC400]/10 group-hover:bg-blue-500/25 flex items-center justify-center text-[#FFC400] group-hover:text-blue-200 transition">?</span>Buyurtmani qanday kuzataman?</span>
+          <span class="w-9 h-9 rounded-full bg-white/5 group-hover:bg-blue-500/20 flex items-center justify-center text-[#FFC400] group-hover:text-blue-200 group-open:rotate-45 transition text-xl leading-none">+</span>
+        </summary>
+        <p class="text-gray-400 mt-4 text-sm leading-relaxed pl-12 group-hover:text-blue-100/80 transition-colors">Buyurtma berganingizdan so‘ng ochilgan buyurtma sahifasida holatini ko‘rib borishingiz mumkin.</p>
+      </details>
+      <details class="faq-card group relative overflow-hidden rounded-2xl border border-white/10 bg-[#141c2b] p-5 transition-all duration-300 hover:-translate-y-1 hover:bg-[#16305f] hover:border-blue-400/40 hover:shadow-[0_16px_40px_rgba(37,99,235,0.22)]">
+        <summary class="font-semibold cursor-pointer list-none flex items-center justify-between text-white gap-4">
+          <span class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-[#FFC400]/10 group-hover:bg-blue-500/25 flex items-center justify-center text-[#FFC400] group-hover:text-blue-200 transition">?</span>Qayerlarga yetkazib berasiz?</span>
+          <span class="w-9 h-9 rounded-full bg-white/5 group-hover:bg-blue-500/20 flex items-center justify-center text-[#FFC400] group-hover:text-blue-200 group-open:rotate-45 transition text-xl leading-none">+</span>
+        </summary>
+        <p class="text-gray-400 mt-4 text-sm leading-relaxed pl-12 group-hover:text-blue-100/80 transition-colors">Asosan Tashloq va yaqin atrof hududlarga yetkazib beramiz. Aniqlashtirish uchun qo‘ng‘iroq qiling.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Contact / CTA -->
+  <section class="max-w-[1400px] mx-auto px-4 sm:px-6 py-10 md:py-16">
+    <div class="group glass-strong rounded-[32px] p-8 md:p-12 grid lg:grid-cols-2 gap-8 items-center reveal relative overflow-hidden transition-all duration-300 hover:border-blue-400/30 hover:shadow-[0_25px_60px_rgba(37,99,235,0.20)]">
+      <div class="absolute -top-20 -right-20 w-72 h-72 bg-[#FFC400]/10 group-hover:bg-blue-500/15 rounded-full blur-3xl pointer-events-none transition-all duration-500"></div>
+      <div class="absolute -bottom-16 -left-16 w-56 h-56 bg-blue-500/0 group-hover:bg-blue-500/10 rounded-full blur-3xl pointer-events-none transition-all duration-500"></div>
+      <div>
+        <p class="text-[#FFC400] font-semibold mb-3">Aloqa</p>
+        <h2 class="text-3xl md:text-5xl font-black text-white mb-4">Buyurtma berishga tayyormisiz?</h2>
+        <p class="text-gray-400 mb-6 max-w-lg">Qo‘ng‘iroq qiling yoki menyudan tanlab onlayn buyurtma bering. Biz sizga tez xizmat ko‘rsatamiz.</p>
+        <div class="space-y-3 text-gray-300">
+          <div class="flex items-center gap-3 p-3 rounded-2xl border border-transparent hover:border-blue-400/30 hover:bg-blue-500/10 hover:shadow-lg hover:shadow-blue-900/20 transition-all duration-300"><span class="w-10 h-10 rounded-xl bg-[#FFC400]/10 flex items-center justify-center text-[#FFC400]">📍</span><span data-setting="address">Tashloq</span></div>
+          <div class="flex items-center gap-3 p-3 rounded-2xl border border-transparent hover:border-blue-400/30 hover:bg-blue-500/10 hover:shadow-lg hover:shadow-blue-900/20 transition-all duration-300"><span class="w-10 h-10 rounded-xl bg-[#FFC400]/10 flex items-center justify-center text-[#FFC400]">📞</span><a data-setting="phone-link" href="tel:+998900000000" class="hover:text-white font-semibold"><span data-setting="phone">+998 90 000 00 00</span></a></div>
+          <div class="flex items-center gap-3 p-3 rounded-2xl border border-transparent hover:border-blue-400/30 hover:bg-blue-500/10 hover:shadow-lg hover:shadow-blue-900/20 transition-all duration-300"><span class="w-10 h-10 rounded-xl bg-[#FFC400]/10 flex items-center justify-center text-[#FFC400]">🕐</span><span>Har kuni: 10:00 – 23:00</span></div>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row lg:flex-col gap-4">
+        <a href="#menu" class="bg-[#FFC400] hover:bg-[#ffcd2e] text-[#111827] px-6 py-4 rounded-2xl font-bold text-center transition yellow-glow hover:-translate-y-1">Menyudan buyurtma berish</a>
+        <a href="tel:+998900000000" data-setting="phone-link" class="bg-white/5 hover:bg-[#16305f] border border-white/10 hover:border-blue-400/40 text-white px-6 py-4 rounded-2xl font-bold text-center transition hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(37,99,235,0.25)]">Qo‘ng‘iroq qilish</a>
+        <a href="/contact" class="bg-white/5 hover:bg-[#16305f] border border-white/10 hover:border-blue-400/40 text-white px-6 py-4 rounded-2xl font-bold text-center transition hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(37,99,235,0.25)]">Aloqa sahifasi</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 bg-[#070c16]">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-12 grid md:grid-cols-4 gap-8">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 rounded-2xl bg-[#141c2b] border border-white/10 flex items-center justify-center overflow-hidden">
+            <img src="/static/img/logo.svg" alt="Milliy Food" class="w-11 h-11 object-contain">
+          </div>
+          <div>
+            <div class="font-extrabold text-white text-xl">Milliy <span class="text-[#FFC400]">Food</span></div>
+            <div class="text-xs text-gray-500">Mazali • Tez • Ishonchli</div>
+          </div>
+        </div>
+        <p class="text-sm text-gray-400 max-w-md leading-relaxed">Tashloqdagi sevimli taomlar — endi onlayn. Milliy Food bilan mazali taomlar bir bosishda.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-4">Sahifalar</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="#menu" class="hover:text-[#FFC400] transition">Menyu</a></li>
+          <li><a href="/about" class="hover:text-[#FFC400] transition">Biz haqimizda</a></li>
+          <li><a href="/contact" class="hover:text-[#FFC400] transition">Aloqa</a></li>
+          <li><a href="/admin/login" class="hover:text-[#FFC400] transition">Admin</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-4">Aloqa</h4>
+        <p class="text-sm text-gray-400">📍 <span data-setting="address">Tashloq</span></p>
+        <p class="text-sm text-gray-400 mt-2">📞 <a class="hover:text-white" data-setting="phone-link" href="tel:+998900000000"><span data-setting="phone">+998 90 000 00 00</span></a></p>
+        <p class="text-sm text-gray-400 mt-2">🕐 10:00 – 23:00</p>
+      </div>
+    </div>
+    <div class="border-t border-white/5 text-center text-xs text-gray-500 py-4">© <span id="year"></span> Milliy Food. Barcha huquqlar himoyalangan.</div>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="modal fixed inset-0 z-50 items-end sm:items-center justify-center">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeCart()"></div>
+    <div class="relative bg-[#121a2a] border border-white/10 w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl shadow-2xl max-h-[90vh] flex flex-col animate-slide-up">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="text-xl font-extrabold text-white">Savatcha</h3>
+          <p class="text-sm text-gray-400">Buyurtmangizni tekshiring</p>
+        </div>
+        <button onclick="closeCart()" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-xl text-white">&times;</button>
+      </div>
+      <div id="cartItems" class="p-5 overflow-y-auto flex-1 space-y-4 min-h-[120px]"></div>
+      <div class="p-5 border-t border-white/10 bg-[#0f1726] sm:rounded-b-3xl">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-gray-400 font-medium">Jami:</span>
+          <span id="cartTotal" class="text-2xl font-extrabold text-white">0 so'm</span>
+        </div>
+        <button onclick="openCheckout()" id="checkoutBtn" class="w-full bg-[#FFC400] hover:bg-[#ffcd2e] text-[#111827] py-3.5 rounded-2xl font-bold text-lg transition disabled:opacity-50 disabled:cursor-not-allowed yellow-glow">Buyurtma berish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal fixed inset-0 z-50 items-end sm:items-center justify-center">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeCheckout()"></div>
+    <div class="relative bg-[#121a2a] border border-white/10 w-full sm:max-w-2xl sm:rounded-3xl rounded-t-3xl shadow-2xl max-h-[95vh] overflow-y-auto animate-slide-up">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between sticky top-0 bg-[#121a2a] sm:rounded-t-3xl z-10">
+        <div>
+          <h3 class="text-xl font-extrabold text-white">Buyurtmani rasmiylashtirish</h3>
+          <p class="text-sm text-gray-400">Ma'lumotlaringizni kiriting</p>
+        </div>
+        <button onclick="closeCheckout()" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-xl text-white">&times;</button>
+      </div>
+      <form id="checkoutForm" class="p-5 space-y-5" onsubmit="submitOrder(event)">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-1.5">Ismingiz *</label>
+            <input name="customer_name" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#FFC400]/50 focus:border-[#FFC400]/50" placeholder="Ismingiz" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-1.5">Telefon raqam *</label>
+            <input name="phone" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#FFC400]/50 focus:border-[#FFC400]/50" placeholder="+998 90 123 45 67" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-300 mb-2">Qabul qilish turi *</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="order_type" value="delivery" class="peer hidden" checked onchange="toggleAddress()">
+              <div class="border border-white/10 bg-white/5 peer-checked:border-[#FFC400] peer-checked:bg-[#FFC400]/10 rounded-2xl p-4 text-center font-semibold text-gray-200 transition">
+                <div class="text-2xl mb-1">🚚</div>
+                Yetkazib berish
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="order_type" value="pickup" class="peer hidden" onchange="toggleAddress()">
+              <div class="border border-white/10 bg-white/5 peer-checked:border-[#FFC400] peer-checked:bg-[#FFC400]/10 rounded-2xl p-4 text-center font-semibold text-gray-200 transition">
+                <div class="text-2xl mb-1">📦</div>
+                Olib ketish
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div id="addressField">
+          <label class="block text-sm font-medium text-gray-300 mb-1.5">Manzil *</label>
+          <input name="address" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#FFC400]/50 focus:border-[#FFC400]/50" placeholder="Tashloq, mahalla, ko'cha, uy..." />
+          <div class="mt-3 flex flex-col sm:flex-row sm:items-center gap-2">
+            <button type="button" id="geoBtn" onclick="detectLocation()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-blue-400/30 bg-blue-500/10 text-blue-200 hover:bg-blue-500/20 transition text-sm font-semibold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span id="geoBtnText">Lokatsiyani aniqlash</span>
+            </button>
+            <span id="geoStatus" class="text-xs text-gray-400">Telefon yoki kompyuterdan joylashuvni yuborishingiz mumkin.</span>
+          </div>
+          <input type="hidden" name="location_lat" id="locationLat" />
+          <input type="hidden" name="location_lng" id="locationLng" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-300 mb-2">To'lov turi *</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="payment_method" value="cash" class="peer hidden" checked>
+              <div class="border border-white/10 bg-white/5 peer-checked:border-[#FFC400] peer-checked:bg-[#FFC400]/10 rounded-2xl p-4 transition">
+                <div class="font-semibold text-white">💵 Naqd pul</div>
+                <div class="text-xs text-gray-400 mt-1">Yetkazilganda / olib ketganda</div>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="payment_method" value="card_online" class="peer hidden">
+              <div class="border border-white/10 bg-white/5 peer-checked:border-[#FFC400] peer-checked:bg-[#FFC400]/10 rounded-2xl p-4 transition">
+                <div class="font-semibold text-white">💳 Karta (online)</div>
+                <div class="text-xs text-gray-400 mt-1">Onlayn to'lov</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-300 mb-1.5">Izoh (ixtiyoriy)</label>
+          <textarea name="note" rows="2" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#FFC400]/50 focus:border-[#FFC400]/50" placeholder="Masalan: achchiq bo'lmasin, qo'ng'iroq qiling..."></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-300 mb-1.5">Promo kod</label>
+          <div class="flex gap-2">
+            <input id="promoCode" class="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#FFC400]/50 focus:border-[#FFC400]/50 uppercase" placeholder="MILLIY10" />
+            <button type="button" onclick="applyPromo()" class="px-5 py-3 rounded-xl border border-white/10 bg-white/5 font-semibold text-white hover:bg-white/10 transition">Qo'llash</button>
+          </div>
+          <p id="promoMsg" class="text-sm mt-2 text-gray-400"></p>
+        </div>
+
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between text-sm text-gray-400"><span>Mahsulotlar</span><span id="checkoutSubtotal" class="text-gray-200">0 so'm</span></div>
+          <div class="flex items-center justify-between text-sm text-gray-400"><span>Yetkazib berish</span><span id="checkoutDelivery" class="text-gray-200">0 so'm</span></div>
+          <div class="flex items-center justify-between text-sm text-green-400"><span>Chegirma</span><span id="checkoutDiscount">-0 so'm</span></div>
+          <div class="border-t border-white/10 pt-3 flex items-center justify-between">
+            <div>
+              <div class="text-sm text-gray-400">To'lanadigan summa</div>
+              <div id="checkoutTotal" class="text-2xl font-extrabold text-white">0 so'm</div>
+            </div>
+            <div class="text-right text-sm text-gray-400"><div id="checkoutCount">0 ta mahsulot</div></div>
+          </div>
+          <p id="deliveryHint" class="text-xs text-gray-500"></p>
+        </div>
+
+        <p id="checkoutError" class="hidden text-red-400 text-sm bg-red-500/10 border border-red-500/20 p-3 rounded-xl"></p>
+
+        <button type="submit" id="submitOrderBtn" class="w-full bg-[#FFC400] hover:bg-[#ffcd2e] text-[#111827] py-3.5 rounded-2xl font-bold text-lg transition yellow-glow">Buyurtmani tasdiqlash</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const fmt = (n) => new Intl.NumberFormat('uz-UZ').format(n) + " so'm";
+    let MENU = [];
+    let CART = JSON.parse(localStorage.getItem('mf_cart') || '[]');
+    let ACTIVE_CATEGORY = 'Hammasi';
+    let SETTINGS = {};
+    let APPLIED_PROMO = null;
+    let MENU_LIMIT = 300;
+    let SEARCH_QUERY = '';
+
+    function saveCart(){ localStorage.setItem('mf_cart', JSON.stringify(CART)); renderCartBadge(); }
+    function cartCount(){ return CART.reduce((s,i)=>s+i.quantity,0); }
+    function cartSubtotal(){ return CART.reduce((s,i)=>s+i.price*i.quantity,0); }
+    function deliveryFee(){
+      const type = document.querySelector('input[name="order_type"]:checked')?.value || 'delivery';
+      if(type !== 'delivery') return 0;
+      const fee = parseInt(SETTINGS.delivery_fee || 0, 10);
+      const freeMin = parseInt(SETTINGS.free_delivery_min || 0, 10);
+      const sub = cartSubtotal();
+      if(freeMin && sub >= freeMin) return 0;
+      return fee;
+    }
+    function discountAmount(){ return APPLIED_PROMO ? (APPLIED_PROMO.discount || 0) : 0; }
+    function cartTotal(){ return Math.max(0, cartSubtotal() + deliveryFee() - discountAmount()); }
+    function renderCartBadge(){ document.getElementById('cartBadge').textContent = cartCount(); }
+
+    async function loadSettings(){
+      try {
+        const res = await fetch('/api/settings');
+        SETTINGS = await res.json();
+        document.querySelectorAll('[data-setting="phone"]').forEach(el => el.textContent = SETTINGS.restaurant_phone || '');
+        document.querySelectorAll('[data-setting="phone-link"]').forEach(el => el.href = 'tel:' + (SETTINGS.restaurant_phone || '').replace(/\s/g,''));
+        document.querySelectorAll('[data-setting="address"]').forEach(el => el.textContent = SETTINGS.restaurant_address || 'Tashloq');
+        const topHours = document.getElementById('topHours');
+        if (topHours && SETTINGS.open_time && SETTINGS.close_time) topHours.textContent = SETTINGS.open_time + ' — ' + SETTINGS.close_time;
+        const hint = document.getElementById('deliveryHint');
+        if(hint){
+          const fee = parseInt(SETTINGS.delivery_fee||0,10);
+          const freeMin = parseInt(SETTINGS.free_delivery_min||0,10);
+          hint.textContent = freeMin ? `Yetkazib berish: ${fmt(fee)}. ${fmt(freeMin)} dan yuqori buyurtmaga bepul.` : `Yetkazib berish: ${fmt(fee)}.`;
+        }
+      } catch(e) {}
+    }
+
+    async function loadMenu(){
+      try {
+        const res = await fetch('/api/menu');
+        MENU = await res.json();
+        renderCategories();
+        renderMenu();
+        const mc=document.getElementById('menuCount'); if(mc) mc.textContent = MENU.length + '+ taom mavjud';
+      } catch(e) {
+        document.getElementById('menuGrid').innerHTML = '<div class="col-span-full text-center text-red-500 py-10">Menyuni yuklab bo‘lmadi. Sahifani yangilang.</div>';
+      } finally {
+        document.getElementById('menuLoading').style.display = 'none';
+      }
+    }
+
+    function renderCategories(){
+      const cats = ['Hammasi', ...Array.from(new Set(MENU.map(m=>m.category)))];
+      const icons = {'Hammasi':'🍽️','Boshqa':'✨','Burger':'🍔','Fast Food':'🌯','Ichimlik':'🥤','Kombo':'🎁','Milliy taomlar':'🍲','Pizza':'🍕','Salat':'🥗','Shirinlik':'🍰'};
+      const el = document.getElementById('categoryFilters');
+      el.innerHTML = cats.map(c => {
+        const active = ACTIVE_CATEGORY===c;
+        const icon = icons[c] || '🍴';
+        const safe = c.replace(/'/g, "\\'");
+        return `
+        <button onclick="setCategory('${safe}')" class="category-pill inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold border ${active ? 'bg-[#FFC400] text-[#111827] border-[#FFC400] shadow-[0_8px_24px_rgba(255,196,0,0.25)]' : 'bg-white/5 text-gray-300 border-white/10'}">
+          <span>${icon}</span><span>${c}</span>
+        </button>`;
+      }).join('');
+    }
+    function setCategory(c){ ACTIVE_CATEGORY = c; MENU_LIMIT = 300; renderCategories(); renderMenu(); }
+    function handleSearch(v){ SEARCH_QUERY = (v||'').trim().toLowerCase(); MENU_LIMIT = 300; renderMenu(); }
+    function renderMenu(){
+      const grid = document.getElementById('menuGrid');
+      let all = ACTIVE_CATEGORY === 'Hammasi' ? MENU : MENU.filter(m => m.category === ACTIVE_CATEGORY);
+      if (SEARCH_QUERY) {
+        const q = SEARCH_QUERY;
+        all = all.filter(m => (m.name||'').toLowerCase().includes(q) || (m.description||'').toLowerCase().includes(q) || (m.category||'').toLowerCase().includes(q));
+      }
+      const items = all.slice(0, MENU_LIMIT);
+      grid.innerHTML = items.map((item, idx) => `
+        <div class="menu-card-anim bg-[#141c2b] rounded-3xl border border-white/10 overflow-hidden card-hover flex flex-col" style="animation-delay:${Math.min(idx,12)*0.03}s">
+          <div class="relative aspect-[4/3] bg-[#0f1726] overflow-hidden group">
+            <img src="${item.image_url || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80&auto=format&fit=crop'}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80&auto=format&fit=crop'">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#141c2b]/50 to-transparent pointer-events-none"></div>
+            <span class="absolute top-3 left-3 bg-black/45 backdrop-blur text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/10">${escapeHtml(item.category)}</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="font-bold text-lg text-white mb-1.5">${escapeHtml(item.name)}</h3>
+            <p class="text-sm text-gray-400 line-clamp-2 mb-5 flex-1">${escapeHtml(item.description || '')}</p>
+            <div class="flex items-center justify-between gap-3 mt-auto">
+              <div class="text-[#FFC400] font-extrabold text-xl">${fmt(item.price)}</div>
+              <button onclick="addToCart(${item.id})" class="bg-[#FFC400] hover:bg-[#ffcd2e] text-[#111827] px-4 py-2.5 rounded-xl font-bold text-sm transition flex items-center gap-2 active:scale-95">
+                <span>+</span> Qo'shish
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('') || '<div class="col-span-full text-center text-gray-500 py-14 glass rounded-3xl">Hozircha mahsulot topilmadi</div>';
+      if (all.length > MENU_LIMIT) {
+        grid.innerHTML += `
+          <div class="col-span-full flex justify-center pt-4">
+            <button onclick="MENU_LIMIT += 24; renderMenu();" class="px-8 py-3.5 rounded-2xl bg-white/5 border border-white/10 text-white font-bold hover:bg-white/10 hover:border-[#FFC400]/40 transition">
+              Yana ko'rsatish (${all.length - MENU_LIMIT} ta qoldi)
+            </button>
+          </div>`;
+      }
+    }
+    function escapeHtml(s){ return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#039;"); }
+    function addToCart(id){
+      const item = MENU.find(m=>m.id===id);
+      if(!item) return;
+      const existing = CART.find(c=>c.id===id);
+      if(existing) existing.quantity += 1;
+      else CART.push({id:item.id, name:item.name, price:item.price, image_url:item.image_url, quantity:1});
+      saveCart(); renderCart(); openCart();
+    }
+    function changeQty(id, delta){
+      const it = CART.find(c=>c.id===id);
+      if(!it) return;
+      it.quantity += delta;
+      if(it.quantity <= 0) CART = CART.filter(c=>c.id!==id);
+      saveCart(); renderCart();
+    }
+    function renderCart(){
+      const el = document.getElementById('cartItems');
+      if(CART.length === 0){
+        el.innerHTML = '<div class="text-center py-10 text-gray-400"><div class="text-4xl mb-3">🛒</div><div class="font-medium text-gray-300">Savatcha bo‘sh</div><div class="text-sm mt-1">Menyudan taom tanlang</div></div>';
+      } else {
+        el.innerHTML = CART.map(i => `
+          <div class="flex items-center gap-3 bg-white/5 border border-white/5 rounded-2xl p-3">
+            <img src="${i.image_url || ''}" class="w-16 h-16 rounded-xl object-cover bg-[#0f1726]" onerror="this.style.display='none'">
+            <div class="flex-1 min-w-0">
+              <div class="font-semibold text-white truncate">${escapeHtml(i.name)}</div>
+              <div class="text-sm text-[#FFC400] font-medium">${fmt(i.price)}</div>
+            </div>
+            <div class="flex items-center gap-2 bg-black/20 rounded-xl p-1 border border-white/10">
+              <button onclick="changeQty(${i.id}, -1)" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-white font-bold">−</button>
+              <span class="w-6 text-center font-semibold text-white">${i.quantity}</span>
+              <button onclick="changeQty(${i.id}, 1)" class="w-8 h-8 rounded-lg bg-[#FFC400] hover:bg-[#ffcd2e] text-[#111827] font-bold">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      updateCheckoutTotals();
+      document.getElementById('checkoutBtn').disabled = CART.length === 0;
+    }
+    function updateCheckoutTotals(){
+      const sub = cartSubtotal();
+      const del = deliveryFee();
+      const disc = discountAmount();
+      document.getElementById('cartTotal').textContent = fmt(Math.max(0, sub + del - disc));
+      document.getElementById('checkoutSubtotal').textContent = fmt(sub);
+      document.getElementById('checkoutDelivery').textContent = del === 0 ? 'Bepul' : fmt(del);
+      document.getElementById('checkoutDiscount').textContent = '-' + fmt(disc);
+      document.getElementById('checkoutTotal').textContent = fmt(Math.max(0, sub + del - disc));
+      document.getElementById('checkoutCount').textContent = cartCount() + " ta mahsulot";
+    }
+    function openCart(){ renderCart(); document.getElementById('cartModal').classList.add('open'); }
+    function closeCart(){ document.getElementById('cartModal').classList.remove('open'); }
+    function openCheckout(){
+      if(CART.length === 0) return;
+      closeCart(); renderCart(); toggleAddress(); updateCheckoutTotals();
+      document.getElementById('checkoutModal').classList.add('open');
+    }
+    function closeCheckout(){ document.getElementById('checkoutModal').classList.remove('open'); }
+    function toggleAddress(){
+      const type = document.querySelector('input[name="order_type"]:checked').value;
+      const field = document.getElementById('addressField');
+      field.style.display = type === 'delivery' ? 'block' : 'none';
+      syncAddressRequirement();
+      updateCheckoutTotals();
+    }
+    function syncAddressRequirement(){
+      const type = document.querySelector('input[name="order_type"]:checked').value;
+      const addr = document.querySelector('input[name="address"]');
+      const hasLoc = !!(document.getElementById('locationLat').value && document.getElementById('locationLng').value);
+      addr.required = (type === 'delivery' && !hasLoc);
+    }
+    function detectLocation(){
+      const status = document.getElementById('geoStatus');
+      const btnText = document.getElementById('geoBtnText');
+      const latInput = document.getElementById('locationLat');
+      const lngInput = document.getElementById('locationLng');
+      if(!navigator.geolocation){
+        status.textContent = 'Brauzeringiz geolokatsiyani qo‘llab-quvvatlamaydi. Manzilni qo‘lda yozing.';
+        status.className = 'text-xs text-red-400';
+        return;
+      }
+      btnText.textContent = 'Aniqlanmoqda...';
+      status.textContent = 'Iltimos, joylashuvga ruxsat bering.';
+      status.className = 'text-xs text-amber-300';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(7);
+          const lng = pos.coords.longitude.toFixed(7);
+          latInput.value = lat;
+          lngInput.value = lng;
+          const acc = Math.round(pos.coords.accuracy || 0);
+          status.innerHTML = 'Lokatsiya olindi (' + acc + ' m aniqlik). <a class="text-blue-300 underline" target="_blank" href="https://www.google.com/maps?q=' + lat + ',' + lng + '">Xaritada ko‘rish</a>';
+          status.className = 'text-xs text-emerald-400';
+          btnText.textContent = 'Lokatsiya yangilash';
+          syncAddressRequirement();
+        },
+        (err) => {
+          btnText.textContent = 'Lokatsiyani aniqlash';
+          let msg = 'Lokatsiyani olishning imkoni bo‘lmadi.';
+          if(err && err.code === 1) msg = 'Joylashuvga ruxsat berilmadi. Brauzer sozlamalaridan ruxsat bering yoki manzilni yozing.';
+          else if(err && err.code === 2) msg = 'Joylashuv topilmadi. GPS/joylashuvni yoqing yoki manzilni yozing.';
+          else if(err && err.code === 3) msg = 'Vaqt tugadi. Qayta urinib ko‘ring.';
+          status.textContent = msg;
+          status.className = 'text-xs text-red-400';
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+      );
+    }
+    async function applyPromo(){
+      const code = document.getElementById('promoCode').value.trim();
+      const msg = document.getElementById('promoMsg');
+      if(!code){ msg.textContent = 'Promo kod kiriting.'; msg.className='text-sm mt-2 text-gray-400'; APPLIED_PROMO=null; updateCheckoutTotals(); return; }
+      try {
+        const res = await fetch('/api/promo/validate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({code, subtotal: cartSubtotal()})});
+        const data = await res.json();
+        if(!res.ok || !data.valid){ APPLIED_PROMO=null; msg.textContent = data.error || 'Promo kod xato'; msg.className='text-sm mt-2 text-red-400'; updateCheckoutTotals(); return; }
+        APPLIED_PROMO = data;
+        msg.textContent = `Promo qo'llandi: -${fmt(data.discount)}`;
+        msg.className='text-sm mt-2 text-green-400 font-medium';
+        updateCheckoutTotals();
+      } catch(e) {
+        msg.textContent = 'Xatolik yuz berdi'; msg.className='text-sm mt-2 text-red-400';
+      }
+    }
+    async function submitOrder(e){
+      e.preventDefault();
+      const err = document.getElementById('checkoutError');
+      err.classList.add('hidden');
+      const btn = document.getElementById('submitOrderBtn');
+      btn.disabled = true; btn.textContent = 'Yuborilmoqda...';
+      const form = e.target;
+      const payload = {
+        customer_name: form.customer_name.value.trim(),
+        phone: form.phone.value.trim(),
+        order_type: form.order_type.value,
+        address: form.address.value.trim(),
+        location_lat: (document.getElementById('locationLat').value || '').trim(),
+        location_lng: (document.getElementById('locationLng').value || '').trim(),
+        payment_method: form.payment_method.value,
+        note: form.note.value.trim(),
+        promo_code: (document.getElementById('promoCode').value || '').trim(),
+        items: CART.map(i => ({id: i.id, quantity: i.quantity}))
+      };
+      try {
+        const res = await fetch('/api/orders', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+        const data = await res.json();
+        if(!res.ok) throw new Error(data.error || 'Xatolik yuz berdi');
+        CART = [];
+        saveCart();
+        renderCart();
+        closeCheckout();
+        window.location.href = '/order/' + data.order_id;
+      } catch (e2) {
+        err.textContent = e2.message;
+        err.classList.remove('hidden');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Buyurtmani tasdiqlash';
+      }
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderCartBadge();
+    loadSettings();
+    loadMenu();
+    toggleAddress();
+
+    // reveal on scroll
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); revealObserver.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    function observeReveals(root=document){
+      root.querySelectorAll('.reveal:not(.show)').forEach(el => revealObserver.observe(el));
+    }
+    observeReveals();
+    // also reveal dynamic nodes (menu cards)
+    const mo = new MutationObserver(() => observeReveals());
+    mo.observe(document.body, { childList: true, subtree: true });
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/static/sw.js').catch(()=>{}));
+    }
+  </script>
+</body>
+</html>

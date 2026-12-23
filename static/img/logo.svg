@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Milliy Food pomidor maskoti">
+  <defs>
+    <radialGradient id="bodyG" cx="32%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#ffb3b3"/>
+      <stop offset="25%" stop-color="#ff5a5a"/>
+      <stop offset="60%" stop-color="#e53935"/>
+      <stop offset="100%" stop-color="#b71c1c"/>
+    </radialGradient>
+    <radialGradient id="bodyShadow" cx="70%" cy="80%" r="60%">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.0"/>
+      <stop offset="100%" stop-color="#7a0f0f" stop-opacity="0.35"/>
+    </radialGradient>
+    <radialGradient id="gloss" cx="28%" cy="24%" r="28%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leafG" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#86efac"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+    <linearGradient id="leafG2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a7f3d0"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+    <linearGradient id="shoeG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#bbf7d0"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-10%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#3f1d0d" flood-opacity="0.28"/>
+    </filter>
+    <filter id="innerGlow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="arithmetic" k2="1" k3="0.2"/>
+    </filter>
+  </defs>
+
+  <!-- outer badge for dark backgrounds -->
+  <circle cx="256" cy="256" r="248" fill="#ffffff"/>
+  <circle cx="256" cy="256" r="244" fill="#fff7ed" stroke="#3f1d0d" stroke-width="10"/>
+  <circle cx="256" cy="256" r="228" fill="none" stroke="#fed7aa" stroke-width="5"/>
+
+  <!-- decorative sparkles -->
+  <g fill="#fdba74" opacity="0.9">
+    <circle cx="92" cy="120" r="8"/><circle cx="430" cy="118" r="6"/><circle cx="442" cy="392" r="9"/><circle cx="78" cy="398" r="7"/>
+  </g>
+
+  <!-- legs -->
+  <g stroke="#2b2b2b" stroke-width="9" stroke-linecap="round" fill="none">
+    <path d="M228 362 C220 400 210 428 198 450"/>
+    <path d="M284 362 C292 400 304 428 318 450"/>
+  </g>
+
+  <!-- shoes -->
+  <g filter="url(#softShadow)">
+    <g>
+      <ellipse cx="184" cy="456" rx="46" ry="22" fill="url(#shoeG)" stroke="#2b2b2b" stroke-width="7"/>
+      <path d="M143 454 C150 438 166 430 184 430 C204 430 222 438 228 454" fill="#d9fbe3" stroke="#2b2b2b" stroke-width="5"/>
+      <path d="M158 452 L214 452" stroke="#86efac" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="176" cy="444" r="3" fill="#86efac"/><circle cx="190" cy="442" r="3" fill="#86efac"/><circle cx="204" cy="444" r="3" fill="#86efac"/>
+    </g>
+    <g>
+      <ellipse cx="332" cy="456" rx="46" ry="22" fill="url(#shoeG)" stroke="#2b2b2b" stroke-width="7"/>
+      <path d="M291 454 C298 438 314 430 332 430 C352 430 370 438 376 454" fill="#d9fbe3" stroke="#2b2b2b" stroke-width="5"/>
+      <path d="M306 452 L362 452" stroke="#86efac" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="324" cy="444" r="3" fill="#86efac"/><circle cx="338" cy="442" r="3" fill="#86efac"/><circle cx="352" cy="444" r="3" fill="#86efac"/>
+    </g>
+  </g>
+
+  <!-- arms -->
+  <g stroke="#2b2b2b" stroke-width="9" stroke-linecap="round" fill="none">
+    <path d="M136 272 C98 286 76 306 66 334"/>
+    <path d="M376 272 C414 286 438 306 448 334"/>
+  </g>
+  <!-- white gloves -->
+  <g>
+    <g>
+      <ellipse cx="62" cy="342" rx="24" ry="20" fill="#ffffff" stroke="#2b2b2b" stroke-width="7"/>
+      <circle cx="46" cy="330" r="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="5"/>
+      <circle cx="62" cy="322" r="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="5"/>
+      <circle cx="78" cy="328" r="7" fill="#ffffff" stroke="#2b2b2b" stroke-width="5"/>
+      <path d="M48 348 C58 356 74 354 82 346" fill="none" stroke="#d6d3d1" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g>
+      <ellipse cx="452" cy="342" rx="24" ry="20" fill="#ffffff" stroke="#2b2b2b" stroke-width="7"/>
+      <circle cx="436" cy="328" r="7" fill="#ffffff" stroke="#2b2b2b" stroke-width="5"/>
+      <circle cx="452" cy="322" r="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="5"/>
+      <circle cx="468" cy="330" r="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="5"/>
+      <path d="M432 346 C440 354 456 356 466 348" fill="none" stroke="#d6d3d1" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- tomato body (3D feel) -->
+  <g filter="url(#softShadow)">
+    <path d="M256 112 C170 112 104 170 104 262 C104 350 166 398 256 398 C346 398 408 350 408 262 C408 170 342 112 256 112 Z" fill="url(#bodyG)" stroke="#2b2b2b" stroke-width="10"/>
+    <path d="M256 112 C170 112 104 170 104 262 C104 350 166 398 256 398 C346 398 408 350 408 262 C408 170 342 112 256 112 Z" fill="url(#bodyShadow)"/>
+    <!-- lobe lines -->
+    <path d="M176 176 C206 152 236 150 256 168 C276 150 306 152 336 176" fill="none" stroke="#991b1b" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+    <path d="M150 250 C165 210 200 185 256 188" fill="none" stroke="#fecaca" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+    <!-- highlight / gloss -->
+    <ellipse cx="196" cy="198" rx="62" ry="48" fill="url(#gloss)"/>
+    <ellipse cx="178" cy="186" rx="18" ry="12" fill="#ffffff" opacity="0.75"/>
+    <!-- cheeks -->
+    <ellipse cx="168" cy="296" rx="24" ry="14" fill="#fb7185" opacity="0.65"/>
+    <ellipse cx="344" cy="296" rx="24" ry="14" fill="#fb7185" opacity="0.65"/>
+  </g>
+
+  <!-- stem/leaves -->
+  <g stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M256 126 C250 98 252 80 260 58" fill="none" stroke="#5a3a1a" stroke-width="10"/>
+    <path d="M256 136 C224 132 192 144 164 168 C196 172 226 166 250 150 Z" fill="url(#leafG)"/>
+    <path d="M256 136 C288 132 320 144 348 168 C316 172 286 166 262 150 Z" fill="url(#leafG)"/>
+    <path d="M254 130 C238 106 224 90 202 74 C228 72 248 86 264 108 Z" fill="url(#leafG2)"/>
+    <path d="M260 130 C278 104 296 90 322 76 C314 102 296 120 272 136 Z" fill="url(#leafG2)"/>
+    <path d="M252 138 C250 112 256 92 266 74 C278 96 280 116 272 140 Z" fill="url(#leafG)"/>
+  </g>
+
+  <!-- face -->
+  <g>
+    <!-- eyebrows -->
+    <path d="M186 220 C204 206 228 206 244 218" fill="none" stroke="#2b2b2b" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M268 218 C284 206 308 206 326 220" fill="none" stroke="#2b2b2b" stroke-width="5.5" stroke-linecap="round"/>
+    <!-- eyes -->
+    <g>
+      <ellipse cx="214" cy="252" rx="20" ry="24" fill="#1f1f1f"/>
+      <ellipse cx="298" cy="252" rx="20" ry="24" fill="#1f1f1f"/>
+      <circle cx="221" cy="244" r="8" fill="#ffffff"/>
+      <circle cx="305" cy="244" r="8" fill="#ffffff"/>
+      <circle cx="210" cy="260" r="3.5" fill="#ffffff" opacity="0.85"/>
+      <circle cx="294" cy="260" r="3.5" fill="#ffffff" opacity="0.85"/>
+    </g>
+    <!-- nose -->
+    <path d="M252 268 C246 278 248 286 256 290 C264 286 266 278 260 268" fill="none" stroke="#b91c1c" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
+    <!-- smile -->
+    <path d="M206 300 C232 340 284 340 310 300" fill="#7f1d1d" stroke="#2b2b2b" stroke-width="7" stroke-linecap="round"/>
+    <path d="M220 304 C238 328 276 328 294 304 C274 314 240 314 220 304 Z" fill="#ffffff"/>
+    <path d="M232 324 C246 336 270 336 284 324 C266 330 250 330 232 324 Z" fill="#fb7185"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#f59e0b">
+    <path d="M88 255 L95 238 L102 255 L119 262 L102 269 L95 286 L88 269 L71 262 Z"/>
+    <path d="M420 210 L426 196 L432 210 L446 216 L432 222 L426 236 L420 222 L406 216 Z"/>
+  </g>
+
+  <!-- small brand text -->
+  <g font-family="Arial Black, 'Plus Jakarta Sans', sans-serif" text-anchor="middle">
+    <text x="256" y="492" font-size="32" font-weight="900" fill="#7c2d12" letter-spacing="3">MILLIY FOOD</text>
+  </g>
+</svg>

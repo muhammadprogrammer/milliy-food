@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin panel — Milliy Food</title>
+  <link rel="icon" href="/static/img/logo.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+    ::-webkit-scrollbar{width:10px;height:10px}
+    ::-webkit-scrollbar-track{background:#0f172a}
+    ::-webkit-scrollbar-thumb{background:#334155;border-radius:999px}
+    ::-webkit-scrollbar-thumb:hover{background:#475569}
+    input,select,textarea{color-scheme:dark}
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <header class="bg-slate-900/90 backdrop-blur border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="/static/img/logo.svg" alt="Milliy Food" class="w-10 h-10 rounded-2xl bg-slate-800" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 items-center justify-center text-white font-extrabold" style="display:none">MF</div>
+        <div>
+          <div class="font-extrabold text-lg leading-tight">Milliy Food <span class="text-slate-400 font-semibold">Admin</span></div>
+          <div class="text-xs text-slate-400">Startup boshqaruv paneli</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/" target="_blank" class="text-sm text-slate-300 hover:text-white">Saytni ochish</a>
+        <a href="/admin/logout" class="text-sm text-red-400 hover:text-red-300 font-medium">Chiqish</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <div class="flex flex-wrap gap-2 mb-6">
+      <button id="tabOrders" onclick="showTab('orders')" class="px-4 py-2.5 rounded-xl font-semibold bg-blue-600 text-white shadow-sm shadow-blue-900/30">Buyurtmalar</button>
+      <button id="tabMenu" onclick="showTab('menu')" class="px-4 py-2.5 rounded-xl font-semibold bg-slate-800 border border-slate-700 text-slate-200 hover:bg-slate-700">Menyu</button>
+      <button id="tabPromos" onclick="showTab('promos')" class="px-4 py-2.5 rounded-xl font-semibold bg-slate-800 border border-slate-700 text-slate-200 hover:bg-slate-700">Promo kodlar</button>
+      <button id="tabSettings" onclick="showTab('settings')" class="px-4 py-2.5 rounded-xl font-semibold bg-slate-800 border border-slate-700 text-slate-200 hover:bg-slate-700">Sozlamalar</button>
+      <button onclick="refreshAll()" class="ml-auto px-4 py-2.5 rounded-xl font-semibold bg-slate-800 border border-slate-700 text-slate-200 hover:bg-slate-700">Yangilash</button>
+    </div>
+
+    <section id="ordersSection">
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
+        <div class="bg-slate-900 rounded-2xl p-4 border border-slate-800"><div class="text-xs text-slate-400">Jami buyurtmalar</div><div id="statTotal" class="text-2xl font-extrabold mt-1 text-white">0</div></div>
+        <div class="bg-slate-900 rounded-2xl p-4 border border-slate-800"><div class="text-xs text-slate-400">Yangi</div><div id="statNew" class="text-2xl font-extrabold mt-1 text-blue-400">0</div></div>
+        <div class="bg-slate-900 rounded-2xl p-4 border border-slate-800"><div class="text-xs text-slate-400">Jarayonda</div><div id="statActive" class="text-2xl font-extrabold mt-1 text-amber-400">0</div></div>
+        <div class="bg-slate-900 rounded-2xl p-4 border border-slate-800"><div class="text-xs text-slate-400">Bugungi tushum</div><div id="statRevenue" class="text-xl font-extrabold mt-1 text-emerald-400">0</div></div>
+        <div class="bg-slate-900 rounded-2xl p-4 border border-slate-800"><div class="text-xs text-slate-400">Umumiy tushum</div><div id="statRevenueTotal" class="text-xl font-extrabold mt-1 text-emerald-300">0</div></div>
+      </div>
+      <div class="grid lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 space-y-4" id="ordersList"></div>
+        <div class="bg-slate-900 rounded-2xl border border-slate-800 p-5 h-fit">
+          <h3 class="font-bold mb-3 text-white">Top mahsulotlar</h3>
+          <div id="topItems" class="space-y-3 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menuSection" class="hidden">
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 p-5 mb-6">
+        <h2 class="font-bold text-lg mb-4 text-white">Yangi mahsulot qo'shish</h2>
+        <form id="addMenuForm" onsubmit="addMenuItem(event)" class="grid md:grid-cols-2 gap-4">
+          <div><label class="block text-sm font-medium mb-1 text-slate-300">Nomi *</label><input name="name" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500" placeholder="Masalan: Milliy Pizza"></div>
+          <div><label class="block text-sm font-medium mb-1 text-slate-300">Kategoriya *</label><input name="category" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500" placeholder="Pizza / Boshqa / Ichimlik"></div>
+          <div><label class="block text-sm font-medium mb-1 text-slate-300">Narx (so'm) *</label><input name="price" type="number" min="1" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500" placeholder="55000"></div>
+          <div><label class="block text-sm font-medium mb-1 text-slate-300">Rasm URL</label><input name="image_url" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500" placeholder="https://..."></div>
+          <div class="md:col-span-2"><label class="block text-sm font-medium mb-1 text-slate-300">Tavsif</label><input name="description" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500" placeholder="Tarkibi..."></div>
+          <div class="md:col-span-2"><button class="bg-orange-600 hover:bg-orange-500 text-white px-5 py-2.5 rounded-xl font-semibold shadow-sm shadow-orange-900/30">Qo'shish</button></div>
+        </form>
+      </div>
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
+        <div class="p-5 border-b border-slate-800"><h2 class="font-bold text-lg text-white">Menyu ro'yxati</h2></div>
+        <div id="menuList" class="divide-y divide-slate-800"></div>
+      </div>
+    </section>
+
+    <section id="promosSection" class="hidden">
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 p-5 mb-6">
+        <h2 class="font-bold text-lg mb-4 text-white">Promo kod yaratish</h2>
+        <form id="promoForm" onsubmit="addPromo(event)" class="grid md:grid-cols-4 gap-4">
+          <div><label class="block text-sm font-medium mb-1 text-slate-300">Kod</label><input name="code" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 uppercase text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500" placeholder="MILLIY10"></div>
+          <div><label class="block text-sm font-medium mb-1 text-slate-300">Turi</label><select name="discount_type" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500"><option value="percent">Foiz (%)</option><option value="fixed">Summa (so'm)</option></select></div>
+          <div><label class="block text-sm font-medium mb-1 text-slate-300">Qiymat</label><input name="value" type="number" min="1" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500" placeholder="10"></div>
+          <div><label class="block text-sm font-medium mb-1 text-slate-300">Min. buyurtma</label><input name="min_order" type="number" min="0" value="0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500"></div>
+          <div class="md:col-span-4"><button class="bg-orange-600 hover:bg-orange-500 text-white px-5 py-2.5 rounded-xl font-semibold shadow-sm shadow-orange-900/30">Saqlash</button></div>
+        </form>
+      </div>
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
+        <div class="p-5 border-b border-slate-800"><h2 class="font-bold text-lg text-white">Promo kodlar</h2></div>
+        <div id="promoList" class="divide-y divide-slate-800"></div>
+      </div>
+    </section>
+
+    <section id="settingsSection" class="hidden">
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 p-5">
+        <h2 class="font-bold text-lg mb-4 text-white">Sozlamalar</h2>
+        <form id="settingsForm" onsubmit="saveSettings(event)" class="grid md:grid-cols-2 gap-4">
+          <div><label class="block text-sm font-medium mb-1 text-slate-300">Restoran nomi</label><input name="restaurant_name" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500"></div>
+          <div><label class="block text-sm font-medium mb-1 text-slate-300">Telefon</label><input name="restaurant_phone" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500"></div>
+          <div><label class="block text-sm font-medium mb-1 text-slate-300">Manzil</label><input name="restaurant_address" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500"></div>
+          <div><label class="block text-sm font-medium mb-1 text-slate-300">Ish vaqti (ochilish)</label><input name="open_time" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500" placeholder="10:00"></div>
+          <div><label class="block text-sm font-medium mb-1 text-slate-300">Ish vaqti (yopilish)</label><input name="close_time" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500" placeholder="23:00"></div>
+          <div><label class="block text-sm font-medium mb-1 text-slate-300">Yetkazib berish narxi (so'm)</label><input name="delivery_fee" type="number" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500"></div>
+          <div><label class="block text-sm font-medium mb-1 text-slate-300">Bepul yetkazish chegarasi (so'm)</label><input name="free_delivery_min" type="number" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500"></div>
+          <div><label class="block text-sm font-medium mb-1 text-slate-300">Minimal buyurtma (so'm)</label><input name="min_order" type="number" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500"></div>
+          <div><label class="block text-sm font-medium mb-1 text-slate-300">Telegram bot token (xabar uchun)</label><input name="telegram_bot_token" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500" placeholder="123456:ABC..."></div>
+          <div><label class="block text-sm font-medium mb-1 text-slate-300">Telegram chat ID</label><input name="telegram_chat_id" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500" placeholder="123456789"></div>
+          <div class="md:col-span-2"><label class="block text-sm font-medium mb-1 text-slate-300">Bosh sahifa sarlavhasi</label><input name="hero_title" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500"></div>
+          <div class="md:col-span-2"><label class="block text-sm font-medium mb-1 text-slate-300">Bosh sahifa matni</label><textarea name="hero_subtitle" rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-500"></textarea></div>
+          <div class="md:col-span-2 flex items-center gap-3">
+            <button class="bg-orange-600 hover:bg-orange-500 text-white px-5 py-2.5 rounded-xl font-semibold shadow-sm shadow-orange-900/30">Saqlash</button>
+            <span id="settingsMsg" class="text-sm text-emerald-400"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const fmt = (n) => new Intl.NumberFormat('uz-UZ').format(n) + " so'm";
+    const statusLabels = {new:'Yangi',accepted:'Tasdiqlandi',preparing:'Tayyorlanmoqda',on_the_way:"Yo'lda",ready:'Olib ketishga tayyor',completed:'Yakunlandi',cancelled:'Bekor qilindi'};
+    const statusColors = {
+      new:'bg-blue-500/15 text-blue-300 ring-1 ring-blue-500/30',
+      accepted:'bg-indigo-500/15 text-indigo-300 ring-1 ring-indigo-500/30',
+      preparing:'bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/30',
+      on_the_way:'bg-purple-500/15 text-purple-300 ring-1 ring-purple-500/30',
+      ready:'bg-teal-500/15 text-teal-300 ring-1 ring-teal-500/30',
+      completed:'bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30',
+      cancelled:'bg-red-500/15 text-red-300 ring-1 ring-red-500/30'
+    };
+    function showTab(tab){
+      ['orders','menu','promos','settings'].forEach(t => {
+        document.getElementById(t+'Section').classList.toggle('hidden', t!==tab);
+        document.getElementById('tab'+t.charAt(0).toUpperCase()+t.slice(1)).className =
+          'px-4 py-2.5 rounded-xl font-semibold ' + (t===tab
+            ? 'bg-blue-600 text-white shadow-sm shadow-blue-900/30'
+            : 'bg-slate-800 border border-slate-700 text-slate-200 hover:bg-slate-700');
+      });
+    }
+    function escapeHtml(s){ return String(s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#039;"); }
+
+    async function loadStats(){
+      const res = await fetch('/api/admin/stats');
+      if(!res.ok) return;
+      const s = await res.json();
+      document.getElementById('statTotal').textContent = s.total_orders;
+      document.getElementById('statNew').textContent = s.new_orders;
+      document.getElementById('statActive').textContent = s.active_orders;
+      document.getElementById('statRevenue').textContent = fmt(s.revenue_today);
+      document.getElementById('statRevenueTotal').textContent = fmt(s.revenue_total);
+      const top = document.getElementById('topItems');
+      top.innerHTML = (s.top_items||[]).length ? s.top_items.map((i,idx)=>`
+        <div class="flex items-center justify-between gap-3">
+          <div class="min-w-0"><div class="font-medium truncate text-slate-100">${idx+1}. ${escapeHtml(i.item_name)}</div><div class="text-xs text-slate-400">${i.qty} ta</div></div>
+          <div class="font-semibold text-slate-200">${fmt(i.revenue||0)}</div>
+        </div>`).join('') : '<div class="text-slate-500">Hali ma\'lumot yo\'q</div>';
+    }
+
+    async function loadOrders(){
+      const res = await fetch('/api/admin/orders');
+      if(!res.ok){ if(res.status===401) window.location='/admin/login'; return; }
+      const orders = await res.json();
+      const el = document.getElementById('ordersList');
+      if(orders.length===0){ el.innerHTML = '<div class="bg-slate-900 rounded-2xl border border-slate-800 p-10 text-center text-slate-500">Hozircha buyurtmalar yo‘q</div>'; return; }
+      el.innerHTML = orders.map(o => `
+        <div class="bg-slate-900 rounded-2xl border border-slate-800 p-5">
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="font-extrabold text-lg text-white">#${o.id}</span>
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${statusColors[o.status]||'bg-slate-700 text-slate-200'}">${statusLabels[o.status]||o.status}</span>
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${o.payment_status==='paid'?'bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30':o.payment_status==='pending'?'bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/30':'bg-slate-700/60 text-slate-300 ring-1 ring-slate-600/50'}">${o.payment_status==='paid'?"To'langan":o.payment_status==='pending'?"To'lov kutilmoqda":"Naqd (to'lanmagan)"}</span>
+                <span class="text-xs text-slate-500">${new Date(o.created_at + 'Z').toLocaleString('uz-UZ')}</span>
+              </div>
+              <div class="font-semibold text-slate-100">${escapeHtml(o.customer_name)} <span class="text-slate-500 font-normal">·</span> <a href="tel:${escapeHtml(o.phone)}" class="text-orange-400 hover:text-orange-300">${escapeHtml(o.phone)}</a></div>
+              <div class="text-sm text-slate-300 mt-1">${o.order_type==='delivery' ? '🚚 Yetkazib berish: '+escapeHtml(o.address || "Manzil ko'rsatilmagan") : '📦 Olib ketish'}</div>
+              ${o.location_lat && o.location_lng ? `<div class="text-sm mt-1"><a class="text-blue-300 hover:text-blue-200 underline" target="_blank" href="https://www.google.com/maps?q=${o.location_lat},${o.location_lng}">🗺 Lokatsiyani xaritada ochish</a></div>` : ''}
+              <div class="text-sm text-slate-300 mt-1">To'lov: ${o.payment_method==='cash'?'Naqd':'Karta (online)'} ${o.promo_code ? ' · Promo: <span class="text-amber-300">'+escapeHtml(o.promo_code)+'</span>' : ''}</div>
+              ${o.note ? `<div class="text-sm text-amber-200/90 mt-1">Izoh: ${escapeHtml(o.note)}</div>` : ''}
+              <div class="mt-3 text-sm text-slate-300 space-y-0.5">${(o.items||[]).map(i=>`<div>• ${escapeHtml(i.item_name)} — ${i.quantity} x ${fmt(i.price)}</div>`).join('')}</div>
+              <div class="mt-2 text-sm text-slate-400">Mahsulotlar: ${fmt(o.subtotal||o.total)} · Yetkazish: ${fmt(o.delivery_fee||0)} · Chegirma: -${fmt(o.discount||0)}</div>
+              <div class="mt-1 font-bold text-white">Jami: ${fmt(o.total)}</div>
+            </div>
+            <div class="flex flex-col gap-2 min-w-[180px]">
+              <label class="text-xs text-slate-400">Statusni o'zgartirish</label>
+              <select onchange="updateStatus(${o.id}, this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/60">
+                ${Object.keys(statusLabels).map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${statusLabels[s]}</option>`).join('')}
+              </select>
+              <a href="/order/${o.id}" target="_blank" class="text-center text-sm px-3 py-2 rounded-xl border border-slate-700 text-slate-200 hover:bg-slate-800">Mijoz sahifasi</a>
+            </div>
+          </div>
+        </div>`).join('');
+    }
+    async function updateStatus(id, status){
+      await fetch('/api/admin/orders/'+id+'/status', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({status})});
+      refreshAll();
+    }
+    async function loadMenu(){
+      const res = await fetch('/api/admin/menu');
+      if(!res.ok) return;
+      const items = await res.json();
+      const el = document.getElementById('menuList');
+      if(items.length===0){ el.innerHTML = '<div class="p-6 text-slate-500">Menyu bo‘sh</div>'; return; }
+      el.innerHTML = items.map(i => `
+        <div class="p-4 flex flex-col md:flex-row md:items-center gap-4 ${i.available ? '' : 'opacity-60'}">
+          <img src="${i.image_url || ''}" class="w-16 h-16 rounded-xl object-cover bg-slate-800 ring-1 ring-slate-700" onerror="this.style.visibility='hidden'">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap"><span class="font-semibold text-slate-100">${escapeHtml(i.name)}</span><span class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 ring-1 ring-slate-700">${escapeHtml(i.category)}</span>${!i.available ? '<span class="text-xs px-2 py-0.5 rounded-full bg-red-500/15 text-red-300 ring-1 ring-red-500/30">Yashirilgan</span>' : ''}</div>
+            <div class="text-sm text-slate-400 truncate">${escapeHtml(i.description||'')}</div>
+            <div class="text-sm font-semibold text-orange-400 mt-1">${fmt(i.price)}</div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="toggleAvailable(${i.id}, ${i.available?0:1})" class="px-3 py-2 rounded-xl border border-slate-700 bg-slate-800 text-slate-200 text-sm hover:bg-slate-700">${i.available ? 'Yashirish' : 'Ko‘rsatish'}</button>
+            <button onclick="editPrice(${i.id}, ${i.price})" class="px-3 py-2 rounded-xl border border-slate-700 bg-slate-800 text-slate-200 text-sm hover:bg-slate-700">Narx</button>
+            <button onclick="deleteItem(${i.id})" class="px-3 py-2 rounded-xl border border-red-500/40 bg-red-500/10 text-red-300 text-sm hover:bg-red-500/20">O‘chirish</button>
+          </div>
+        </div>`).join('');
+    }
+    async function addMenuItem(e){ e.preventDefault(); const f=e.target; const payload={name:f.name.value, category:f.category.value, price:parseInt(f.price.value,10), image_url:f.image_url.value, description:f.description.value}; const res=await fetch('/api/admin/menu',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}); if(res.ok){ f.reset(); loadMenu(); } else { alert('Xatolik'); } }
+    async function toggleAvailable(id, available){ await fetch('/api/admin/menu/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({available})}); loadMenu(); }
+    async function editPrice(id,current){ const v=prompt("Yangi narx (so'm):", current); if(v===null) return; const price=parseInt(v,10); if(!price||price<=0) return alert("Noto'g'ri narx"); await fetch('/api/admin/menu/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({price})}); loadMenu(); }
+    async function deleteItem(id){ if(!confirm("Mahsulotni o'chirishni xohlaysizmi?")) return; await fetch('/api/admin/menu/'+id,{method:'DELETE'}); loadMenu(); }
+
+    async function loadPromos(){
+      const res = await fetch('/api/admin/promos'); if(!res.ok) return;
+      const promos = await res.json();
+      const el = document.getElementById('promoList');
+      el.innerHTML = promos.length ? promos.map(p=>`
+        <div class="p-4 flex items-center justify-between gap-4">
+          <div>
+            <div class="font-semibold text-slate-100">${escapeHtml(p.code)} ${p.active?'<span class="text-xs text-emerald-400">(aktiv)</span>':'<span class="text-xs text-slate-500">(o‘chiq)</span>'}</div>
+            <div class="text-sm text-slate-400">${p.discount_type==='percent'?p.value+'%':fmt(p.value)} chegirma · min ${fmt(p.min_order||0)} · ishlatilgan: ${p.used_count||0}</div>
+          </div>
+          <button onclick="togglePromo(${p.id})" class="px-3 py-2 rounded-xl border border-slate-700 bg-slate-800 text-slate-200 text-sm hover:bg-slate-700">${p.active?'O‘chirish':'Yoqish'}</button>
+        </div>`).join('') : '<div class="p-6 text-slate-500">Promo kod yo‘q</div>';
+    }
+    async function addPromo(e){ e.preventDefault(); const f=e.target; const payload={code:f.code.value, discount_type:f.discount_type.value, value:parseInt(f.value.value,10), min_order:parseInt(f.min_order.value||0,10)}; const res=await fetch('/api/admin/promos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}); if(res.ok){ f.reset(); loadPromos(); } else { alert('Xatolik'); } }
+    async function togglePromo(id){ await fetch('/api/admin/promos/'+id+'/toggle',{method:'POST'}); loadPromos(); }
+
+    async function loadSettings(){
+      const res = await fetch('/api/admin/settings'); if(!res.ok) return;
+      const s = await res.json();
+      const f = document.getElementById('settingsForm');
+      Object.keys(s).forEach(k => { if(f[k]) f[k].value = s[k]; });
+    }
+    async function saveSettings(e){
+      e.preventDefault();
+      const f = e.target;
+      const data = {};
+      Array.from(f.elements).forEach(el => { if(el.name) data[el.name] = el.value; });
+      const res = await fetch('/api/admin/settings', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});
+      document.getElementById('settingsMsg').textContent = res.ok ? 'Saqlandi!' : 'Xatolik';
+      setTimeout(()=>document.getElementById('settingsMsg').textContent='', 2000);
+    }
+
+    function refreshAll(){ loadStats(); loadOrders(); loadMenu(); loadPromos(); loadSettings(); }
+    refreshAll();
+    setInterval(()=>{ loadStats(); loadOrders(); }, 15000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Buyurtma #{{ order_id }} — Milliy Food</title>
+  <link rel="icon" href="/static/img/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Plus Jakarta Sans','system-ui','sans-serif']},colors:{brand:{50:'#eff6ff',100:'#dbeafe',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'}}}}}</script>
+  <style>body{font-family:'Plus Jakarta Sans',system-ui,sans-serif}</style>
+</head>
+<body class="bg-[#0b1220] text-[#f5f7fb] min-h-screen">
+  <header class="bg-white border-b border-white/10">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <img src="/static/img/logo.svg" alt="Milliy Food" class="w-10 h-10 rounded-2xl" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 items-center justify-center text-white font-extrabold" style="display:none">MF</div>
+        <div class="font-extrabold text-lg">Milliy <span class="text-[#FFC400]">Food</span></div>
+      </a>
+      <a href="/" class="text-sm font-semibold text-[#FFC400] hover:text-[#FFC400]">← Menyuga qaytish</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10">
+    <div id="loading" class="text-center py-16 text-gray-500">Yuklanmoqda...</div>
+    <div id="content" class="hidden space-y-6">
+      <div class="bg-[#141c2b] rounded-3xl border border-white/10 p-6 md:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+          <div>
+            <p class="text-sm text-gray-400 mb-1">Buyurtma raqami</p>
+            <h1 class="text-3xl font-extrabold text-white">#<span id="orderId"></span></h1>
+            <p id="orderTime" class="text-sm text-gray-400 mt-1"></p>
+          </div>
+          <div id="statusBadge" class="inline-flex self-start px-4 py-2 rounded-full text-sm font-bold bg-stone-100 text-stone-700"></div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4 mb-6">
+          <div class="bg-[#0f1726] rounded-2xl p-4">
+            <div class="text-xs text-gray-400 mb-1">Mijoz</div>
+            <div id="customerName" class="font-semibold"></div>
+            <div id="customerPhone" class="text-sm text-gray-400"></div>
+          </div>
+          <div class="bg-[#0f1726] rounded-2xl p-4">
+            <div class="text-xs text-gray-400 mb-1">Qabul qilish</div>
+            <div id="orderType" class="font-semibold"></div>
+            <div id="orderAddress" class="text-sm text-gray-400"></div>
+            <a id="orderMapLink" href="#" target="_blank" class="hidden mt-2 inline-flex items-center gap-1 text-sm text-blue-400 hover:text-blue-300 underline">🗺 Lokatsiyani xaritada ochish</a>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <h2 class="font-bold text-lg mb-3">Buyurtma tarkibi</h2>
+          <div id="items" class="divide-y divide-stone-100 border border-stone-100 rounded-2xl overflow-hidden"></div>
+          <div class="mt-4 pt-4 border-t space-y-2">
+            <div class="flex items-center justify-between text-sm text-gray-400"><span>Mahsulotlar</span><span id="subtotal"></span></div>
+            <div class="flex items-center justify-between text-sm text-gray-400"><span>Yetkazib berish</span><span id="deliveryFee"></span></div>
+            <div class="flex items-center justify-between text-sm text-green-700"><span>Chegirma <span id="promoCodeLabel" class="text-xs"></span></span><span id="discount"></span></div>
+            <div class="flex items-center justify-between pt-2 border-t">
+              <span class="font-semibold text-gray-400">Jami</span>
+              <span id="total" class="text-2xl font-extrabold text-[#FFC400]"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="bg-[#0f1726] rounded-2xl p-4">
+            <div class="text-xs text-gray-400 mb-1">To'lov turi</div>
+            <div id="paymentMethod" class="font-semibold"></div>
+          </div>
+          <div class="bg-[#0f1726] rounded-2xl p-4">
+            <div class="text-xs text-gray-400 mb-1">To'lov holati</div>
+            <div id="paymentStatus" class="font-semibold"></div>
+          </div>
+        </div>
+
+        <div id="payBox" class="hidden mt-6 bg-white/5 border border-white/10 rounded-2xl p-5">
+          <h3 class="font-bold text-lg mb-1">Onlayn to'lov</h3>
+          <p class="text-sm text-gray-400 mb-4">Hozircha Payme/Click integratsiyasi ulanmoqda. Demo rejimda to'lovni tasdiqlashingiz mumkin (real loyihada bu yerda to'lov sahifasiga o'tiladi).</p>
+          <button onclick="payDemo()" id="payBtn" class="bg-[#FFC400] hover:bg-[#ffcd2e] text-white px-5 py-3 rounded-xl font-semibold transition">To'lovni tasdiqlash (demo)</button>
+        </div>
+
+        <div id="noteBox" class="hidden mt-6 bg-white/5 border border-white/10 rounded-2xl p-4">
+          <div class="text-xs text-gray-400 mb-1">Izoh</div>
+          <div id="noteText" class="text-sm"></div>
+        </div>
+      </div>
+
+      <div class="bg-[#141c2b] rounded-3xl border border-white/10 p-6 shadow-sm">
+        <h2 class="font-bold text-lg mb-4">Buyurtma holati</h2>
+        <div id="timeline" class="space-y-3"></div>
+      </div>
+
+      <p class="text-center text-sm text-gray-400">Savol bo'lsa: <a href="tel:+998900000000" class="text-[#FFC400] font-semibold">+998 90 000 00 00</a></p>
+    </div>
+  </main>
+
+  <script>
+    const ORDER_ID = {{ order_id }};
+    const fmt = (n) => new Intl.NumberFormat('uz-UZ').format(n) + " so'm";
+    const statusLabels = {
+      new: ['Qabul qilindi', 'bg-blue-100 text-[#FFC400]'],
+      accepted: ['Tasdiqlandi', 'bg-indigo-100 text-indigo-700'],
+      preparing: ['Tayyorlanmoqda', 'bg-amber-100 text-[#FFC400]'],
+      on_the_way: ['Yo\'lda', 'bg-purple-100 text-purple-700'],
+      ready: ['Olib ketishga tayyor', 'bg-teal-100 text-teal-700'],
+      completed: ['Yakunlandi', 'bg-green-500/15 text-green-400'],
+      cancelled: ['Bekor qilindi', 'bg-red-100 text-red-700'],
+    };
+    const payLabels = { unpaid: "To'lanmagan (naqd)", pending: "Kutilmoqda", paid: "To'langan" };
+
+    function escapeHtml(s){ return String(s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#039;"); }
+
+    async function loadOrder(){
+      const res = await fetch('/api/orders/' + ORDER_ID);
+      if(!res.ok){ document.getElementById('loading').textContent = 'Buyurtma topilmadi'; return; }
+      const o = await res.json();
+      document.getElementById('loading').classList.add('hidden');
+      document.getElementById('content').classList.remove('hidden');
+      document.getElementById('orderId').textContent = o.id;
+      document.getElementById('orderTime').textContent = new Date(o.created_at + 'Z').toLocaleString('uz-UZ');
+      const [label, cls] = statusLabels[o.status] || [o.status, 'bg-stone-100 text-stone-700'];
+      const badge = document.getElementById('statusBadge');
+      badge.textContent = label;
+      badge.className = 'inline-flex self-start px-4 py-2 rounded-full text-sm font-bold ' + cls;
+      document.getElementById('customerName').textContent = o.customer_name;
+      document.getElementById('customerPhone').textContent = o.phone;
+      document.getElementById('orderType').textContent = o.order_type === 'delivery' ? '🚚 Yetkazib berish' : '📦 Olib ketish';
+      document.getElementById('orderAddress').textContent = o.order_type === 'delivery' ? (o.address || "Lokatsiya yuborilgan") : 'Milliy Food, Tashloq';
+      const mapLink = document.getElementById('orderMapLink');
+      if (o.location_lat && o.location_lng) {
+        mapLink.href = `https://www.google.com/maps?q=${o.location_lat},${o.location_lng}`;
+        mapLink.classList.remove('hidden');
+      } else {
+        mapLink.classList.add('hidden');
+      }
+      document.getElementById('items').innerHTML = o.items.map(i => `
+        <div class="flex items-center justify-between px-4 py-3 bg-white">
+          <div>
+            <div class="font-medium">${escapeHtml(i.item_name)}</div>
+            <div class="text-xs text-gray-400">${i.quantity} x ${fmt(i.price)}</div>
+          </div>
+          <div class="font-semibold">${fmt(i.price * i.quantity)}</div>
+        </div>
+      `).join('');
+      document.getElementById('subtotal').textContent = fmt(o.subtotal || o.total);
+      document.getElementById('deliveryFee').textContent = (o.delivery_fee && o.delivery_fee>0) ? fmt(o.delivery_fee) : 'Bepul / 0';
+      document.getElementById('discount').textContent = '-' + fmt(o.discount || 0);
+      document.getElementById('promoCodeLabel').textContent = o.promo_code ? '('+o.promo_code+')' : '';
+      document.getElementById('total').textContent = fmt(o.total);
+      document.getElementById('paymentMethod').textContent = o.payment_method === 'cash' ? '💵 Naqd pul' : '💳 Karta (online)';
+      document.getElementById('paymentStatus').textContent = payLabels[o.payment_status] || o.payment_status;
+      document.getElementById('paymentStatus').className = 'font-semibold ' + (o.payment_status === 'paid' ? 'text-green-700' : o.payment_status === 'pending' ? 'text-[#FFC400]' : 'text-white');
+
+      const payBox = document.getElementById('payBox');
+      if (o.payment_method === 'card_online' && o.payment_status !== 'paid' && o.status !== 'cancelled') {
+        payBox.classList.remove('hidden');
+      } else {
+        payBox.classList.add('hidden');
+      }
+
+      if (o.note) {
+        document.getElementById('noteBox').classList.remove('hidden');
+        document.getElementById('noteText').textContent = o.note;
+      }
+
+      const steps = o.order_type === 'delivery'
+        ? ['new','accepted','preparing','on_the_way','completed']
+        : ['new','accepted','preparing','ready','completed'];
+      const labels = {new:'Buyurtma qabul qilindi',accepted:'Tasdiqlandi',preparing:'Tayyorlanmoqda',on_the_way:'Kuryer yo‘lda',ready:'Olib ketishga tayyor',completed:'Yakunlandi'};
+      const currentIdx = steps.indexOf(o.status);
+      const cancelled = o.status === 'cancelled';
+      document.getElementById('timeline').innerHTML = cancelled
+        ? '<div class="text-red-600 font-medium">Buyurtma bekor qilindi.</div>'
+        : steps.map((s, idx) => {
+            const done = currentIdx >= idx;
+            const active = currentIdx === idx;
+            return `
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${done ? 'bg-green-500/15 text-green-400' : 'bg-stone-100 text-gray-500'}">${done ? '✓' : (idx+1)}</div>
+                <div class="${active ? 'font-semibold text-white' : done ? 'text-stone-700' : 'text-gray-500'}">${labels[s]}</div>
+              </div>`;
+          }).join('');
+    }
+
+    async function payDemo(){
+      const btn = document.getElementById('payBtn');
+      btn.disabled = true; btn.textContent = 'Tasdiqlanmoqda...';
+      await fetch('/api/orders/' + ORDER_ID + '/pay-demo', {method:'POST'});
+      await loadOrder();
+      btn.disabled = false; btn.textContent = "To'lovni tasdiqlash (demo)";
+    }
+
+    loadOrder();
+    setInterval(loadOrder, 10000);
+  </script>
+</body>
+</html>
