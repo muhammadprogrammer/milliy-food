@@ -45,8 +45,19 @@
     .btn-secondary{background:rgba(255,255,255,.03);color:#fff;font-weight:700;border-radius:18px;border:1px solid rgba(255,255,255,.14);transition:.2s ease}
     .btn-secondary:hover{background:rgba(255,255,255,.07)}
     button:disabled{opacity:.7;cursor:not-allowed}
-    .card-hover{transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease}
-    .card-hover:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.28);border-color:rgba(255,208,0,.28)}
+    .card-hover{transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease}
+    .card-hover:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(37,99,235,.22);border-color:rgba(96,165,250,.45);background:#13203a}
+    .card-hover:active{transform:scale(.99)}
+    .feature-mini:hover,.feature-mini:focus-visible{background:#14284a !important;border-color:rgba(96,165,250,.45) !important;box-shadow:0 14px 34px rgba(37,99,235,.22) !important}
+    .feature-mini:hover .text-2xl{transform:scale(1.12) rotate(-6deg)}
+    .bottom-nav a:hover,.bottom-nav button:hover{color:#93c5fd;background:rgba(59,130,246,.10)}
+    .category-pill:hover{transform:translateY(-2px);border-color:rgba(96,165,250,.45) !important;box-shadow:0 8px 20px rgba(37,99,235,.18);background:#14284a !important;color:#dbeafe !important}
+    .btn-secondary:hover{background:#14284a;border-color:rgba(96,165,250,.45);box-shadow:0 10px 24px rgba(37,99,235,.18)}
+    .btn-primary:hover{box-shadow:0 12px 30px rgba(255,208,0,.25), 0 0 0 2px rgba(96,165,250,.15)}
+    .hover-blue{transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease}
+    .hover-blue:hover{transform:translateY(-3px);background:#14284a !important;border-color:rgba(96,165,250,.45) !important;box-shadow:0 14px 34px rgba(37,99,235,.20) !important}
+    header a:hover, header button:hover{filter:brightness(1.02)}
+    #mobileMenu a:hover{background:#14284a !important;border-color:rgba(96,165,250,.45) !important;color:#dbeafe !important}
     .modal{display:none}
     .modal.open{display:flex}
     .line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -89,18 +100,18 @@
         </div>
       </a>
       <div class="flex items-center gap-2">
-        <button onclick="openCart()" class="relative w-11 h-11 rounded-2xl bg-[#101522] border border-white/10 flex items-center justify-center text-white">
+        <button onclick="openCart()" class="relative w-11 h-11 rounded-2xl bg-[#101522] border border-white/10 flex items-center justify-center text-white hover-blue">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 2.3c-.63.63-.18 1.7.7 1.7H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
           <span id="cartBadge" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 bg-[#FFD000] text-[#111827] text-[10px] font-extrabold rounded-full flex items-center justify-center">0</span>
         </button>
-        <button onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="w-11 h-11 rounded-2xl bg-[#101522] border border-white/10 flex items-center justify-center text-white md:hidden" aria-label="Menu">
+        <button onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="w-11 h-11 rounded-2xl bg-[#101522] border border-white/10 flex items-center justify-center text-white md:hidden hover-blue" aria-label="Menu">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </div>
     <!-- Info bar -->
     <div class="max-w-[1200px] mx-auto px-4 pb-3">
-      <div class="glass rounded-2xl px-3 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar text-[12px] text-[#D7DBE4]">
+      <div class="glass rounded-2xl px-3 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar text-[12px] text-[#D7DBE4] hover-blue">
         <span class="shrink-0 inline-flex items-center gap-1.5"><span class="text-[#FFD000]">📍</span><span data-setting="address">Farg'ona</span></span>
         <span class="text-white/20">|</span>
         <span class="shrink-0 inline-flex items-center gap-1.5"><span class="text-[#FFD000]">🕒</span><span id="topHours">10:00 – 23:00</span></span>
@@ -142,7 +153,7 @@
             <a href="/contact" class="btn-secondary px-4 py-4 text-center text-[15px] sm:text-base">Biz bilan bog‘lanish</a>
           </div>
 
-          <div class="inline-flex items-center gap-3 bg-[#101522] border border-white/10 rounded-2xl px-4 py-3 shadow-lg max-w-[340px]">
+          <div class="inline-flex items-center gap-3 bg-[#101522] border border-white/10 rounded-2xl px-4 py-3 shadow-lg max-w-[340px] hover-blue">
             <div class="w-10 h-10 rounded-xl bg-[#FFD000]/10 flex items-center justify-center text-lg">👑</div>
             <div>
               <div class="text-[11px] text-[#A7ADBD]">Bugungi aksiya</div>
@@ -158,7 +169,7 @@
       </div>
 
       <!-- Stats -->
-      <div class="mt-6 glass-strong rounded-[24px] p-3 sm:p-5">
+      <div class="mt-6 glass-strong rounded-[24px] p-3 sm:p-5 hover-blue">
         <div class="grid grid-cols-4 gap-2 sm:gap-4 text-center">
           <div class="px-1">
             <div class="stat-num text-[22px] sm:text-3xl font-black text-[#FFD000]">20+</div>
@@ -193,7 +204,7 @@
 
     <!-- Search -->
     <div class="mb-4">
-      <div class="flex items-center gap-3 bg-[#101522] border border-white/10 rounded-2xl px-4 py-3">
+      <div class="flex items-center gap-3 bg-[#101522] border border-white/10 rounded-2xl px-4 py-3 hover-blue">
         <svg class="w-5 h-5 text-[#A7ADBD] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
         <input id="menuSearch" oninput="handleSearch(this.value); const m=document.getElementById('menuSearchMobile'); if(m) m.value=this.value;" class="bg-transparent outline-none text-sm text-white w-full placeholder-[#7f8694]" placeholder="Taom qidirish..." />
       </div>
@@ -227,7 +238,7 @@
           </div>
         </div>
       </div>
-      <div class="bg-[#101522] border border-white/10 rounded-[28px] p-5 sm:p-6">
+      <div class="bg-[#101522] border border-white/10 rounded-[28px] p-5 sm:p-6 hover-blue">
         <div class="flex items-center gap-3 mb-4">
           <div class="w-12 h-12 rounded-2xl bg-[#FFD000]/10 flex items-center justify-center text-xl">📍</div>
           <div>
