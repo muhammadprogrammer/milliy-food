@@ -1,7 +1,7 @@
 {
   "functions": {
     "api/index.py": {
-      "includeFiles": "app.py,templates/**,static/**"
+      "includeFiles": "{app.py,templates/**,static/**}"
     }
   },
   "rewrites": [
