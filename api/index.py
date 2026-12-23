@@ -1,11 +1,14 @@
 import os
 import sys
 
-# Ensure project root is importable
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
+os.chdir(ROOT)
 
-from app import app  # noqa: E402
-
-# Vercel Python runtime looks for `app` (WSGI/Flask)
+# Import the Flask app from project root app.py
+import importlib.util
+spec = importlib.util.spec_from_file_location("app_main", os.path.join(ROOT, "app.py"))
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+app = mod.app
