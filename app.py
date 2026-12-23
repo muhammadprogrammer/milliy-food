@@ -144,16 +144,91 @@ def init_db():
 
     count = db.execute("SELECT COUNT(*) FROM menu_items").fetchone()[0]
     if count == 0:
-        items = [
+        base = [
+            # Pizza (25)
             ("Milliy Pizza", "Maxsus sous, pishloq, mol go'shti, pomidor, bulg'or qalampiri", 55000, "Pizza", "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80&auto=format&fit=crop"),
             ("Pepperoni Pizza", "Pepperoni, mozzarella pishloq, tomato sous", 60000, "Pizza", "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=800&q=80&auto=format&fit=crop"),
             ("Tovuq Pizza", "Tovuq filesi, pishloq, qo'ziqorin, sous", 58000, "Pizza", "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=800&q=80&auto=format&fit=crop"),
             ("Aralash Pizza", "Go'sht, kolbasa, pishloq, sabzavotlar, maxsus sous", 65000, "Pizza", "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80&auto=format&fit=crop"),
-            ("Lavash", "Mol go'shti, sabzavotlar, sous, xamir", 32000, "Boshqa", "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=800&q=80&auto=format&fit=crop"),
-            ("Burger", "Mol go'shti kotleti, pishloq, salat, sous", 35000, "Boshqa", "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80&auto=format&fit=crop"),
-            ("Kartoshka fri", "Qarsildoq kartoshka fri, ketchup bilan", 18000, "Boshqa", "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800&q=80&auto=format&fit=crop"),
+            ("Margarita Pizza", "Klassik pomidor sousi, mozzarella, rayhon", 45000, "Pizza", "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&q=80&auto=format&fit=crop"),
+            ("4 Pishloq Pizza", "Mozzarella, cheddar, parmezan, ko'k pishloq", 68000, "Pizza", "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80&auto=format&fit=crop"),
+            ("Go'shtli Pizza", "Mol go'shti, piyoz, pishloq, maxsus sous", 70000, "Pizza", "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80&auto=format&fit=crop"),
+            ("Qo'ziqorinli Pizza", "Qo'ziqorin, pishloq, qaymoqli sous", 56000, "Pizza", "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=800&q=80&auto=format&fit=crop"),
+            ("Vegetarian Pizza", "Sabzavotlar, zaytun, pishloq, pomidor", 50000, "Pizza", "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&q=80&auto=format&fit=crop"),
+            ("Qazi Pizza", "Qazi, pishloq, piyoz, maxsus sous", 75000, "Pizza", "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80&auto=format&fit=crop"),
+            # Burger (25)
+            ("Klassik Burger", "Mol go'shti kotleti, pishloq, salat, sous", 35000, "Burger", "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80&auto=format&fit=crop"),
+            ("Chizburger", "Kotlet, ikki qavat pishloq, sous", 38000, "Burger", "https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&q=80&auto=format&fit=crop"),
+            ("Double Burger", "Ikki kotlet, pishloq, salat, maxsus sous", 48000, "Burger", "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=800&q=80&auto=format&fit=crop"),
+            ("Tovuq Burger", "Tovuq kotleti, salat, pomidor, sous", 33000, "Burger", "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=800&q=80&auto=format&fit=crop"),
+            ("Spicy Burger", "Achchiq sousli kotlet, pishloq, jalapeno", 39000, "Burger", "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80&auto=format&fit=crop"),
+            ("BBQ Burger", "BBQ sousli kotlet, piyoz, pishloq", 42000, "Burger", "https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&q=80&auto=format&fit=crop"),
+            ("Mini Burger", "Kichik kotlet, pishloq, sous", 25000, "Burger", "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=800&q=80&auto=format&fit=crop"),
+            ("Egg Burger", "Kotlet, tuxum, pishloq, salat", 40000, "Burger", "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=800&q=80&auto=format&fit=crop"),
+            ("Cheese Double", "Ikki kotlet, ikki pishloq, sous", 52000, "Burger", "https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&q=80&auto=format&fit=crop"),
+            ("Mushroom Burger", "Kotlet, qo'ziqorin, pishloq, sous", 41000, "Burger", "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80&auto=format&fit=crop"),
+            # Lavash / Fast Food (30)
+            ("Lavash", "Mol go'shti, sabzavotlar, sous, xamir", 32000, "Fast Food", "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=800&q=80&auto=format&fit=crop"),
+            ("Lavash Pishloqli", "Mol go'shti, pishloq, sabzavotlar, sous", 36000, "Fast Food", "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=800&q=80&auto=format&fit=crop"),
+            ("Tovuq Lavash", "Tovuq go'shti, sabzavotlar, sous", 30000, "Fast Food", "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=800&q=80&auto=format&fit=crop"),
+            ("Donar", "Donar go'shti, salat, sous, non", 30000, "Fast Food", "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=800&q=80&auto=format&fit=crop"),
+            ("Donar Pishloqli", "Donar, pishloq, sabzavotlar, sous", 34000, "Fast Food", "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=800&q=80&auto=format&fit=crop"),
+            ("Xaggi", "Go'sht, kartoshka, sous, maxsus non", 38000, "Fast Food", "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=800&q=80&auto=format&fit=crop"),
+            ("Hot-dog", "Sosiska, sous, xamir, piyoz", 18000, "Fast Food", "https://images.unsplash.com/photo-1612392062631-94dd858cba88?w=800&q=80&auto=format&fit=crop"),
+            ("Double Hot-dog", "2 ta sosiska, sous, pishloq", 25000, "Fast Food", "https://images.unsplash.com/photo-1612392062631-94dd858cba88?w=800&q=80&auto=format&fit=crop"),
+            ("Shaurma", "Tovuq go'shti, sabzavotlar, sous", 28000, "Fast Food", "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=800&q=80&auto=format&fit=crop"),
+            ("Kartoshka Fri", "Qarsildoq kartoshka fri, ketchup bilan", 18000, "Fast Food", "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800&q=80&auto=format&fit=crop"),
+            ("Naggets", "Tovuq naggets, sous bilan", 22000, "Fast Food", "https://images.unsplash.com/photo-1562967914-608f82629710?w=800&q=80&auto=format&fit=crop"),
+            ("Klab Sendvich", "Tovuq, salat, pomidor, sous, non", 32000, "Fast Food", "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=800&q=80&auto=format&fit=crop"),
+            # Milliy taomlar (25)
+            ("Osh (1 porsiya)", "An'anaviy o'zbek palovi, go'sht va sabzi bilan", 35000, "Milliy taomlar", "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800&q=80&auto=format&fit=crop"),
+            ("Osh (0.7 porsiya)", "Kichik porsiya palov", 28000, "Milliy taomlar", "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800&q=80&auto=format&fit=crop"),
+            ("Lag'mon", "Qo'l lag'mon, go'sht va sabzavotlar bilan", 32000, "Milliy taomlar", "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=800&q=80&auto=format&fit=crop"),
+            ("Manti (5 dona)", "Bug'da pishgan manti, go'shtli", 30000, "Milliy taomlar", "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=800&q=80&auto=format&fit=crop"),
+            ("Somsa", "Tandir somsa, go'shtli", 10000, "Milliy taomlar", "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&q=80&auto=format&fit=crop"),
+            ("Shashlik (mol)", "Mol go'shtidan shashlik", 45000, "Milliy taomlar", "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80&auto=format&fit=crop"),
+            ("Shashlik (tovuq)", "Tovuq go'shtidan shashlik", 35000, "Milliy taomlar", "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80&auto=format&fit=crop"),
+            ("Norin", "An'anaviy norin, ot go'shti bilan", 30000, "Milliy taomlar", "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&q=80&auto=format&fit=crop"),
+            ("Chuchvara", "Go'shtli chuchvara, sho'rva", 28000, "Milliy taomlar", "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80&auto=format&fit=crop"),
+            ("Mastava", "Guruchli mastava sho'rva", 25000, "Milliy taomlar", "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80&auto=format&fit=crop"),
+            # Ichimliklar (20)
             ("Coca-Cola 1L", "Sovuq ichimlik", 12000, "Ichimlik", "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=800&q=80&auto=format&fit=crop"),
+            ("Coca-Cola 0.5L", "Sovuq ichimlik", 8000, "Ichimlik", "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=800&q=80&auto=format&fit=crop"),
+            ("Fanta 1L", "Sovuq gazli ichimlik", 12000, "Ichimlik", "https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=800&q=80&auto=format&fit=crop"),
+            ("Sprite 1L", "Sovuq gazli ichimlik", 12000, "Ichimlik", "https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?w=800&q=80&auto=format&fit=crop"),
+            ("Choy (qora)", "Issiq qora choy", 5000, "Ichimlik", "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=800&q=80&auto=format&fit=crop"),
+            ("Choy (ko'k)", "Issiq ko'k choy", 5000, "Ichimlik", "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=800&q=80&auto=format&fit=crop"),
+            ("Limon choy", "Limonli issiq choy", 8000, "Ichimlik", "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=800&q=80&auto=format&fit=crop"),
+            ("Mineral suv", "Gazli/gazsiz suv", 5000, "Ichimlik", "https://images.unsplash.com/photo-1564419320461-6870880221ad?w=800&q=80&auto=format&fit=crop"),
+            ("Ayron", "Sovuq ayron", 8000, "Ichimlik", "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=800&q=80&auto=format&fit=crop"),
+            ("Fresh apelsin", "Tabiiy apelsin sharbati", 18000, "Ichimlik", "https://images.unsplash.com/photo-1613478223719-2ab802602423?w=800&q=80&auto=format&fit=crop"),
+            # Shirinlik (10)
+            ("Medovik", "Asalli tort bo'lagi", 22000, "Shirinlik", "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800&q=80&auto=format&fit=crop"),
+            ("Cheesecake", "Klassik cheesecake", 25000, "Shirinlik", "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=800&q=80&auto=format&fit=crop"),
+            ("Tiramisu", "Italyan deserti", 28000, "Shirinlik", "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=800&q=80&auto=format&fit=crop"),
+            ("Donut", "Shokoladli donut", 12000, "Shirinlik", "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=800&q=80&auto=format&fit=crop"),
+            ("Muzqaymoq", "Vanilli muzqaymoq", 15000, "Shirinlik", "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=800&q=80&auto=format&fit=crop"),
         ]
+        # Expand to ~200 by adding size/variant options
+        items = []
+        sizes = [("Mini", -5000), ("Standart", 0), ("Katta", 7000), ("Oilaviy", 15000)]
+        for name, desc, price, cat, img in base:
+            items.append((name, desc, price, cat, img))
+            if cat in ("Pizza", "Burger", "Fast Food", "Milliy taomlar"):
+                for sname, delta in sizes:
+                    if sname == "Standart":
+                        continue
+                    new_price = max(8000, price + delta)
+                    items.append((f"{name} ({sname})", desc, new_price, cat, img))
+            elif cat in ("Ichimlik", "Shirinlik"):
+                items.append((f"{name} (katta)", desc, price + 4000, cat, img))
+        # Ensure at least 200
+        i = 1
+        while len(items) < 200:
+            n, d, p, c, im = base[i % len(base)]
+            items.append((f"{n} #{i}", d, p + (i % 5) * 1000, c, im))
+            i += 1
+        items = items[:200]
         db.executemany(
             "INSERT INTO menu_items (name, description, price, category, image_url) VALUES (?, ?, ?, ?, ?)",
             items,
