@@ -125,7 +125,7 @@ def init_db():
     defaults = {
         "restaurant_name": "Milliy Food",
         "restaurant_phone": "+998 90 000 00 00",
-        "restaurant_address": "Tashloq",
+        "restaurant_address": "Farg'ona",
         "delivery_fee": "10000",
         "free_delivery_min": "150000",
         "min_order": "30000",
@@ -135,7 +135,7 @@ def init_db():
         "telegram_chat_id": "",
         "currency": "so'm",
         "hero_title": "Mazali taomlar bir bosishda",
-        "hero_subtitle": "Milliy Food — Tashloqdagi sevimli taomlaringiz. Pitsa va boshqa mazali taomlarni onlayn buyurtma qiling, yetkazib beramiz yoki olib ketishingiz mumkin.",
+        "hero_subtitle": "Milliy Food — Farg'onadagi sevimli taomlaringiz. Pitsa va boshqa mazali taomlarni onlayn buyurtma qiling, yetkazib beramiz yoki olib ketishingiz mumkin.",
     }
     for k, v in defaults.items():
         db.execute("INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)", (k, v))

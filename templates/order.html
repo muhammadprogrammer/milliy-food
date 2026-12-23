@@ -128,7 +128,7 @@
       document.getElementById('customerName').textContent = o.customer_name;
       document.getElementById('customerPhone').textContent = o.phone;
       document.getElementById('orderType').textContent = o.order_type === 'delivery' ? '🚚 Yetkazib berish' : '📦 Olib ketish';
-      document.getElementById('orderAddress').textContent = o.order_type === 'delivery' ? (o.address || "Lokatsiya yuborilgan") : 'Milliy Food, Tashloq';
+      document.getElementById('orderAddress').textContent = o.order_type === 'delivery' ? (o.address || "Lokatsiya yuborilgan") : 'Milliy Food, Farg'ona';
       const mapLink = document.getElementById('orderMapLink');
       if (o.location_lat && o.location_lng) {
         mapLink.href = `https://www.google.com/maps?q=${o.location_lat},${o.location_lng}`;
