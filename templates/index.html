@@ -26,18 +26,25 @@
       --bg:#05070D; --card:#101522; --card2:#0D1220; --yellow:#FFD000; --yellow2:#ffdf4a;
       --text:#FFFFFF; --muted:#A7ADB D; --border:rgba(255,255,255,0.12);
     }
-    *{box-sizing:border-box}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     html{scroll-behavior:smooth}
     body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;padding-bottom:88px}
+    a,button,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
     a{text-decoration:none;color:inherit}
+    button:focus, a:focus, input:focus, select:focus, textarea:focus{outline:none}
+    button:active{transform:scale(0.98)}
+    input,select,textarea{color-scheme:dark}
+    .card-hover:active{transform:scale(0.99)}
     .glass{background:rgba(16,21,34,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.10)}
     .glass-strong{background:rgba(16,21,34,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12)}
     .muted{color:#A7ADBD}
     .yellow{color:var(--yellow)}
     .btn-primary{background:var(--yellow);color:#111827;font-weight:800;border-radius:18px;transition:.2s ease;box-shadow:0 10px 28px rgba(255,208,0,.18)}
     .btn-primary:hover{background:var(--yellow2);transform:translateY(-1px)}
+    .btn-primary:active,.btn-secondary:active{transform:scale(0.98)}
     .btn-secondary{background:rgba(255,255,255,.03);color:#fff;font-weight:700;border-radius:18px;border:1px solid rgba(255,255,255,.14);transition:.2s ease}
     .btn-secondary:hover{background:rgba(255,255,255,.07)}
+    button:disabled{opacity:.7;cursor:not-allowed}
     .card-hover{transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease}
     .card-hover:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.28);border-color:rgba(255,208,0,.28)}
     .modal{display:none}
@@ -208,13 +215,13 @@
         <h2 class="text-[28px] sm:text-4xl font-black text-white leading-tight mb-4">Sifat, tezlik va ishonch</h2>
         <p class="text-[#A7ADBD] text-sm sm:text-base leading-relaxed mb-5">Milliy Food — Farg'onadagi qulay onlayn buyurtma xizmati. Har bir taom sifatli mahsulotlardan tayyorlanadi va tez yetkaziladi.</p>
         <div class="grid grid-cols-2 gap-3">
-          <div class="bg-[#101522] border border-white/10 rounded-2xl p-4">
-            <div class="text-2xl mb-2">🚚</div>
+          <div class="feature-mini bg-[#101522] border border-white/10 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#FFD000]/35 hover:shadow-[0_12px_30px_rgba(255,208,0,0.08)] active:scale-[0.99]">
+            <div class="text-2xl mb-2 transition-transform duration-300">🚚</div>
             <div class="font-bold text-white text-sm">Tez yetkazib berish</div>
             <div class="text-xs text-[#A7ADBD] mt-1">Issiq va vaqtida</div>
           </div>
-          <div class="bg-[#101522] border border-white/10 rounded-2xl p-4">
-            <div class="text-2xl mb-2">🥗</div>
+          <div class="feature-mini bg-[#101522] border border-white/10 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#FFD000]/35 hover:shadow-[0_12px_30px_rgba(255,208,0,0.08)] active:scale-[0.99]">
+            <div class="text-2xl mb-2 transition-transform duration-300">🥗</div>
             <div class="font-bold text-white text-sm">Sifatli mahsulot</div>
             <div class="text-xs text-[#A7ADBD] mt-1">Har kuni yangi</div>
           </div>
@@ -513,17 +520,15 @@
       const items = all.slice(0, MENU_LIMIT);
       grid.innerHTML = items.map((item, idx) => `
         <div class="bg-[#101522] rounded-[20px] border border-white/10 overflow-hidden card-hover flex flex-col" style="animation:fadeUp .35s ease ${Math.min(idx,10)*0.03}s both">
-          <div class="relative aspect-[4/3.6] bg-[#0B1020] overflow-hidden">
-            <img src="${item.image_url || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80&auto=format&fit=crop'}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80&auto=format&fit=crop'">
+          <div class="relative aspect-[4/3.2] bg-[#0B1020] overflow-hidden">
+            <img src="${item.image_url || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80&auto=format&fit=crop'}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover transition duration-300 hover:scale-105" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80&auto=format&fit=crop'">
           </div>
-          <div class="p-3 flex flex-col flex-1">
-            <div class="flex items-start justify-between gap-2 mb-1">
-              <h3 class="font-bold text-[14px] leading-snug text-white line-clamp-2">${escapeHtml(item.name)}</h3>
-            </div>
-            <p class="text-[11px] text-[#A7ADBD] line-clamp-2 mb-3 min-h-[32px]">${escapeHtml(item.description || '')}</p>
+          <div class="p-2.5 sm:p-3 flex flex-col flex-1">
+            <h3 class="font-bold text-[13px] sm:text-[14px] leading-snug text-white line-clamp-2 mb-1">${escapeHtml(item.name)}</h3>
+            <p class="text-[10px] sm:text-[11px] text-[#A7ADBD] line-clamp-2 mb-2 min-h-[28px]">${escapeHtml(item.description || '')}</p>
             <div class="mt-auto flex items-center justify-between gap-2">
-              <div class="text-[#FFD000] font-extrabold text-[15px] leading-tight">${fmt(item.price)}</div>
-              <button onclick="addToCart(${item.id})" class="shrink-0 w-10 h-10 rounded-xl bg-[#FFD000] text-[#111827] font-black text-xl flex items-center justify-center active:scale-95 transition" aria-label="Qo'shish">+</button>
+              <div class="text-[#FFD000] font-extrabold text-[13px] sm:text-[15px] leading-tight">${fmt(item.price)}</div>
+              <button onclick="addToCart(${item.id})" class="shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FFD000] text-[#111827] font-black text-lg flex items-center justify-center active:scale-95 transition shadow-[0_6px_16px_rgba(255,208,0,.18)]" aria-label="Qo'shish">+</button>
             </div>
           </div>
         </div>
