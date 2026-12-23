@@ -29,6 +29,8 @@ app.secret_key = os.environ.get("SECRET_KEY", "milliy-food-secret-change-me")
 
 def get_db():
     if "db" not in g:
+        ensure_db()
+        os.makedirs(os.path.dirname(DB_PATH), exist_ok=True) if os.path.dirname(DB_PATH) else None
         g.db = sqlite3.connect(DB_PATH)
         g.db.row_factory = sqlite3.Row
     return g.db
@@ -162,6 +164,22 @@ def init_db():
         db.execute("INSERT INTO promo_codes (code, discount_type, value, min_order, active) VALUES ('MILLIY10', 'percent', 10, 50000, 1)")
     db.commit()
     db.close()
+
+
+# Vercel serverless'da import paytida muammo bo'lsa ham, keyinroq qayta urinadi
+_db_ready = False
+try:
+    init_db()
+    _db_ready = True
+except Exception:
+    _db_ready = False
+
+
+def ensure_db():
+    global _db_ready
+    if not _db_ready:
+        init_db()
+        _db_ready = True
 
 
 def get_settings():
