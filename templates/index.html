@@ -600,7 +600,7 @@
         SETTINGS = await res.json();
         document.querySelectorAll('[data-setting="phone"]').forEach(el => el.textContent = SETTINGS.restaurant_phone || '');
         document.querySelectorAll('[data-setting="phone-link"]').forEach(el => el.href = 'tel:' + (SETTINGS.restaurant_phone || '').replace(/\s/g,''));
-        document.querySelectorAll('[data-setting="address"]').forEach(el => el.textContent = SETTINGS.restaurant_address || 'Farg'ona');
+        document.querySelectorAll('[data-setting="address"]').forEach(el => el.textContent = SETTINGS.restaurant_address || "Farg'ona");
         const topHours = document.getElementById('topHours');
         if (topHours && SETTINGS.open_time && SETTINGS.close_time) topHours.textContent = SETTINGS.open_time + ' — ' + SETTINGS.close_time;
         const hint = document.getElementById('deliveryHint');
