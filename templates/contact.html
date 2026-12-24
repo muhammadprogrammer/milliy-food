@@ -146,7 +146,7 @@
     document.getElementById('year').textContent=new Date().getFullYear();
     const obs=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target);}}),{threshold:.12});
     document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-    function trackOrder()
+    function trackOrder() {
       const id = document.getElementById('trackId').value.trim();
       if(!id) return;
       window.location.href = '/order/' + encodeURIComponent(id);
